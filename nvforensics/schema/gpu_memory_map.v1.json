@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uuid:ae7919a9-2492-44fc-92f7-9d97e35ad9fb",
+  "title": "GpuMemoryMap 1.0.0",
+  "description": "The linux.nvidia.map plugin records Resource Manager clients and resources, GPU mappings, host translations and consistency checks for one capture. Addresses, handles and identifiers use lowercase hexadecimal strings to preserve 64-bit values. Sizes and counts are integers.",
+  "type": "object",
+  "required": ["schema", "version", "capture", "producer", "clients", "resources", "attribution", "va_spaces",
+               "iommu", "host", "checks"],
+  "properties": {
+    "schema": {"const": "nvforensics/gpu-memory-map"},
+    "version": {"type": "string", "pattern": "^[01]\\.[0-9]+\\.[0-9]+$", "description": "The map uses semantic versioning. Compatible additions increment the minor version. Incompatible changes require a new major version and schema. Support for earlier 0.x records varies by field."},
+    "capture": {
+      "type": "object",
+      "required": ["id", "ram", "vram", "driver", "gpu", "kernel"],
+      "properties": {
+        "id": {"type": "string"},
+        "ram": {"type": "object", "required": ["path", "size"],
+                "properties": {"path": {"type": "string"},
+                               "size": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]}}},
+        "vram": {"type": "object", "required": ["path", "regions"],
+                 "properties": {"path": {"type": "string"},
+                                "regions": {"type": "array", "items": {"$ref": "#/$defs/range"}, "description": "the copied ranges"},
+                                "acquisition": {"type": "object", "required": ["totals", "unverified", "anomalies"],
+                                                "description": "Byte counts by coverage status, ranges with unverified contents and reported anomalies. An unverified zero page may reflect missing data.",
+                                                "properties": {"totals": {"type": "object", "additionalProperties": {"type": "integer"}},
+                                                               "unverified": {"type": "array", "items": {"$ref": "#/$defs/range"}},
+                                                               "anomalies": {"type": "array", "items": {"$ref": "#/$defs/anomaly"}}}}}},
+        "driver": {"type": "object", "required": ["tag"],
+                   "properties": {"tag": {"type": "string"},
+                                  "nvrm_id": {"type": ["string", "null"], "description": "Raw NVRM_ID read from the driver in the image. The value is null when unavailable. A selected profile never fills this field."}}},
+        "gpu": {"type": "object", "required": ["chip", "fb_size"],
+                "properties": {"pci": {"type": "string", "pattern": "^[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\\.0$"}, "objgpu": {"$ref": "#/$defs/hex"}, "chip": {"type": "string"}, "fb_size": {"$ref": "#/$defs/hex"}}},
+        "kernel": {"type": "object", "required": ["dtb", "kaslr", "levels"],
+                   "properties": {"dtb": {"$ref": "#/$defs/hex"}, "kaslr": {"$ref": "#/$defs/hex"},
+                                  "levels": {"oneOf": [{"type": "integer", "enum": [4, 5]}, {"type": "null"}]}}}
+      }
+    },
+    "producer": {
+      "type": "object",
+      "required": ["tool", "version", "inputs"],
+      "properties": {"tool": {"type": "string"}, "version": {"type": "string"}, "inputs": {"type": "object"},
+                     "options": {"type": "object"}, "seconds": {"type": "number"},
+                     "volatility3": {"type": "string", "description": "Volatility 3 version used for this run"},
+                     "commit": {"type": ["string", "null"]}, "dirty": {"type": ["boolean", "null"]},
+                     "diff_sha256": {"type": ["string", "null"], "description": "SHA-256 of local changes when available."},
+                     "identity": {"type": "object", "description": "Sources for the reported driver version, chip, framebuffer size and PCI address, along with identity checks and anomalies.",
+                                  "properties": {"anomalies": {"type": "array", "items": {"$ref": "#/$defs/anomaly"}}}},
+                     "tables": {"type": "object", "required": ["source"], "description": "Provenance of the driver symbol file, Resource Manager tables and GPU page table formats. Older maps may identify a package as the source.",
+                                "properties": {"source": {"enum": ["profile", "package"]}, "profile": {"type": ["string", "null"]}}}}
+    },
+    "clients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["h_client", "pid", "process", "thread", "rm_client", "rs_client", "refs"],
+        "properties": {
+          "h_client": {"$ref": "#/$defs/hex"}, "pid": {"type": "integer"},
+          "process": {"type": "string", "description": "Thread group leader name associated with ProcID. The label '(exited)' indicates that the task was unavailable."},
+          "thread": {"type": "string", "description": "Name of the creating thread recorded in RmClient.name."},
+          "rm_client": {"$ref": "#/$defs/hex"}, "rs_client": {"$ref": "#/$defs/hex"},
+          "refs": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "description": "Every RsResourceRef in every client's map, in tree (pre-order) order per client.",
+      "items": {
+        "type": "object",
+        "required": ["h_client", "h_resource", "parent", "class_id", "class", "node", "p_resource", "src", "memory"],
+        "properties": {
+          "h_client": {"$ref": "#/$defs/hex"}, "h_resource": {"$ref": "#/$defs/hex"},
+          "parent": {"$ref": "#/$defs/hex"}, "class_id": {"$ref": "#/$defs/hex"}, "class": {"type": "string"},
+          "node": {"$ref": "#/$defs/hex"}, "p_resource": {"$ref": "#/$defs/hex"},
+          "src": {"enum": ["tree", "tree-freed"]},
+          "memory": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/memory"}]}
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "required": ["rule", "fb_owners_kept", "fb_owners_dropped"],
+      "properties": {"gpu_partition": {"type": "object", "additionalProperties": false, "properties": {"selected_allocations": {"type": "integer", "minimum": 0}, "other_gpu": {"type": "integer", "minimum": 0}, "unresolved": {"type": "integer", "minimum": 0}, "iova_refused": {"type": "integer", "minimum": 0}, "parent_gpu_mismatch": {"type": "integer", "minimum": 0}, "parent_unverified": {"type": "integer", "minimum": 0}}},
+                     "process_association": {"$ref": "#/$defs/process_summary"},
+                     "rule": {"type": "string"}, "fb_owners_kept": {"type": "integer"},
+                     "fb_owners_dropped": {"type": "integer"},
+                     "owner_from_rm": {"type": "integer", "description": "allocations whose owner is the one Memory object RM marks isMemDescOwner"},
+                     "owner_by_rule": {"type": "integer", "description": "allocations with no RM owner flag among their references"},
+                     "owner_ambiguous": {"type": "integer", "description": "allocations with more than one reference marked owner"},
+                     "walk2gmmu": {"type": "object", "required": ["kept", "dropped"],
+                                   "properties": {"kept": {"type": "integer"}, "dropped": {"type": "integer"}},
+                                   "description": "Counts kept or dropped by the legacy ownership heuristic. Framebuffer views are excluded from the comparison in maps that identify them separately."},
+                     "legacy_ranges_dropped_half_fb": {"type": "integer", "description": "Number of ranges without a known allocation that the legacy import filter discarded. The Resource Manager walk retains allocations regardless of size."},
+                     "legacy_bytes_dropped_half_fb": {"type": "integer"},
+                     "fb_views": {"type": "array", "description": "Views of framebuffer memory that do not represent new allocations. The reader excludes them from owner counts, overlap checks, per-client totals and allocator checks.",
+                                  "items": {"type": "object",
+                                            "required": ["h_client", "h_resource", "class", "process", "pid", "allocation", "references", "size", "pte_walk", "runs", "pte_kind", "rule"],
+                                            "properties": {"h_client": {"type": "string"}, "h_resource": {"type": "string"},
+                                                           "class": {"type": "string"}, "process": {"type": "string"},
+                                                           "pid": {"type": "integer"},
+                                                           "allocation": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+                                                           "references": {"type": "integer"}, "size": {"type": "integer"},
+                                                           "pte_walk": {"type": "string"},
+                                                           "runs": {"type": "array", "items": {"type": "array", "prefixItems": [{"type": "string"}, {"type": "integer"}], "minItems": 2, "maxItems": 2}},
+                                                           "pte_kind": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+                                                           "rule": {"type": "string"},
+                                                           "anomalies": {"type": "array", "items": {"$ref": "#/$defs/anomaly"}, "description": "FB_VIEW_HOLDER_LIVE records a holder whose process appears active. Holding a view alone does not establish ownership."}}}}}
+    },
+    "va_spaces": {"type": "array", "items": {"$ref": "#/$defs/va_space"}},
+    "instance_block_candidates": {"type": "integer"},
+    "rejected_candidates": {"type": "object"},
+    "instance_block_filtered": {"type": "object", "additionalProperties": {"type": "integer"}, "description": "Pages excluded from the candidate set by the format flag or virtual address limit."},
+    "anomalies": {"type": "array", "items": {"$ref": "#/$defs/anomaly"}, "description": "Anomalies affecting the address space search, IOMMU translation or host address lookup. A budget limit or unreadable structure can reduce coverage."},
+    "rejected_missing": {"type": "object", "additionalProperties": {"type": "integer"}, "description": "Total unreadable tables for rejected candidates, grouped by level."},
+    "iommu": {
+      "type": "object",
+      "required": ["vtd", "rm_map"],
+      "properties": {
+        "vtd": {"oneOf": [{"type": "null"}, {
+          "type": "object",
+          "required": ["unit", "did", "levels", "slptptr", "runs", "pages"],
+          "properties": {
+            "unit": {"type": "string"}, "did": {"type": "integer"},
+            "pci": {"type": "string"},
+            "run_claims": {"type": "array", "items": {"type": "array", "prefixItems": [
+              {"type": "string"}, {"type": "integer"}, {"$ref": "#/$defs/hex"}, {"$ref": "#/$defs/hex"},
+              {"type": "integer"}], "minItems": 5, "maxItems": 5}},
+            "conflicts": {"type": "array", "items": {"type": "array", "prefixItems": [
+              {"$ref": "#/$defs/hex"}, {"type": "integer"}], "minItems": 2, "maxItems": 2}},
+            "levels": {"oneOf": [{"type": "null"}, {"type": "integer"}], "description": "Null when a reserved translation type or address width prevented a walk."},
+            "slptptr": {"$ref": "#/$defs/hex"}, "tt": {"type": "integer"}, "smts": {"type": "integer"},
+            "pages": {"type": "integer"}, "contexts": {"type": "integer", "description": "Number of contexts when a device has more than one. Header fields describe the first context. Runs include only unambiguous translations."},
+            "missing_tables": {"oneOf": [{"type": "null"}, {"type": "integer"}], "description": "Number of unreadable second-level tables, or null if the input did not record this count."},
+            "invalid_entries": {"oneOf": [{"type": "null"}, {"type": "integer", "minimum": 0}], "description": "large-page leaf occurrences rejected for reserved address bits; null for legacy imports, absent in older maps"},
+            "loops": {"oneOf": [{"type": "null"}, {"type": "integer"}], "description": "Ancestor table cycles refused by the walk; distinct IOVA paths may share tables. Null if unrecorded."},
+            "truncated": {"oneOf": [{"type": "null"}, {"type": "boolean"}], "description": "True when the leaf or table-visit budget stopped the walk, or null if unrecorded."},
+            "complete": {"oneOf": [{"type": "null"}, {"type": "boolean"}], "description": "Whether the captured translating walk supports absence comparisons. Null for legacy imports; optional for older maps."},
+            "runs": {"type": "array", "items": {"type": "array", "prefixItems": [
+              {"$ref": "#/$defs/hex"}, {"$ref": "#/$defs/hex"}, {"type": "integer"}], "minItems": 3, "maxItems": 3}}
+          }}]},
+        "rm_map": {"type": "object", "required": ["objects", "pages"],
+                   "properties": {"objects": {"type": "integer"}, "pages": {"type": "integer"}}},
+        "route": {"oneOf": [{"type": "null"}, {"enum": ["translated", "pass-through", "none", "reserved"]}],
+                  "description": "IOMMU translation mode for the GPU. The reader can follow second-level tables or use pass-through addressing. Missing or reserved contexts supply no VT-d runs. Older maps may omit the mode."}
+      }
+    },
+    "host": {
+      "type": "array",
+      "description": "Per-process translations of GPU system-memory pages using host page tables or the file page cache.",
+      "items": {
+        "type": "object",
+        "required": ["pid", "pdb", "pages", "routes"],
+        "properties": {
+          "pid": {"type": "integer"}, "pdb": {"$ref": "#/$defs/hex"},
+          "vmas": {"type": ["integer", "null"]},
+          "routes": {"type": "object"},
+          "pages": {"type": "array", "items": {"type": "array", "prefixItems": [
+            {"$ref": "#/$defs/hex"}, {"$ref": "#/$defs/hex"},
+            {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}]}, {"type": "string"}],
+            "minItems": 4, "maxItems": 4}}
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "required": ["three_way", "missing_total"],
+      "properties": {"three_way": {"type": "object"}, "missing_total": {"type": "integer"},
+                       "rm_walk": {"type": "object", "additionalProperties": false,
+                                   "required": ["nodes_unmapped", "nodes_unreadable", "cycles", "pruned", "root_parent_nonnull", "key_mismatch", "pte_short", "pte_past_array", "pte_unreadable", "iova_short", "gran_zero", "pagecount_exceeded", "iova_unreadable", "iova_past_array", "parent_unreadable", "node_map_mismatch", "node_offset_mismatch", "memdesc_parent_loop", "memdesc_parent_chain_cut", "memdesc_parent_unreadable", "client_duplicate", "list_node_offset_mismatch", "list_count_mismatch", "map_count_mismatch", "rtti_mismatch", "nvoc_relatives_cut", "stopped", "anomalies"],
+                                   "properties": {"nodes_unmapped": {"type": "integer"}, "nodes_unreadable": {"type": "integer"}, "cycles": {"type": "integer"}, "pruned": {"type": "integer"}, "root_parent_nonnull": {"type": "integer"}, "key_mismatch": {"type": "integer"}, "pte_short": {"type": "integer"}, "pte_past_array": {"type": "integer"}, "pte_unreadable": {"type": "integer"}, "iova_short": {"type": "integer"}, "gran_zero": {"type": "integer"}, "pagecount_exceeded": {"type": "integer"}, "iova_unreadable": {"type": "integer"}, "iova_past_array": {"type": "integer"}, "parent_unreadable": {"type": "integer"}, "node_map_mismatch": {"type": "integer"}, "node_offset_mismatch": {"type": "integer"}, "memdesc_parent_loop": {"type": "integer"}, "memdesc_parent_chain_cut": {"type": "integer"}, "memdesc_parent_unreadable": {"type": "integer"}, "client_duplicate": {"type": "integer"}, "list_node_offset_mismatch": {"type": "integer"}, "list_count_mismatch": {"type": "integer"}, "map_count_mismatch": {"type": "integer"}, "rtti_mismatch": {"type": "integer"}, "nvoc_relatives_cut": {"type": "integer"},
+                                                  "stopped": {"oneOf": [{"type": "null"}, {"type": "string"}]},
+                                                  "anomalies": {"type": "array", "items": {"$ref": "#/$defs/anomaly"}}},
+                                   "description": "Resource Manager walk integrity counters, termination reason and anomalies. A null stopped value means that the walk did not terminate early. Older maps may omit these checks."},
+                       "anomalies": {"type": "object", "additionalProperties": {"type": "integer"}, "description": "Anomalies counted by code across the map. See nvforensics.anomalies and docs/GPU_MEMORY_MAP.md."}}
+    }
+  },
+  "$defs": {
+    "hex": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+    "anomaly": {"type": "object", "required": ["code", "detail"],
+                "properties": {"code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]+$"}, "detail": {"type": "string"},
+                               "count": {"type": "integer", "minimum": 1}},
+                "description": "an anomaly code from nvforensics.anomalies.CODES and its detail for a reader"},
+    "range": {"type": "array", "prefixItems": [{"$ref": "#/$defs/hex"}, {"$ref": "#/$defs/hex"}],
+              "minItems": 2, "maxItems": 2},
+    "run": {"type": "array", "prefixItems": [{"$ref": "#/$defs/hex"}, {"type": "integer", "minimum": 0}],
+            "minItems": 2, "maxItems": 2},
+    "gpu_tag": {"type": "object", "additionalProperties": false,
+      "description": "Descriptor location and the GPU that references the Memory object. OBJGPU pointers apply only within the supplied RAM image. The referencing and resident GPUs can differ.",
+      "required": ["objgpu", "reference_objgpu", "heap", "status"],
+      "properties": {
+        "objgpu": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}]},
+        "reference_objgpu": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}]},
+        "heap": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}]},
+        "status": {"enum": ["descriptor", "unreadable", "unbound"]}
+      }},
+    "memory": {
+      "type": "object",
+      "description": "Present when the resource is a Memory object (NVOC cast to Memory resolved).",
+      "required": ["aperture", "aperture_raw", "size", "type", "type_raw", "attr", "attr2", "pitch", "pte_kind",
+                   "pte_kind_raw", "pte_walk", "pages", "runs", "iova_runs"],
+      "properties": {
+        "gpu": {"$ref": "#/$defs/gpu_tag"},
+        "gpu_iova": {"type": "object", "additionalProperties": false, "required": ["iovaspace_id", "complete", "mappings_examined"], "properties": {"iovaspace_id": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}]}, "complete": {"type": "boolean"}, "mappings_examined": {"type": "integer", "minimum": 0}}},
+        "aperture": {"type": "string", "description": "Address space name for this driver. NULL indicates an absent descriptor and '?' an unreadable one."},
+        "aperture_raw": {"type": ["integer", "null"]},
+        "size": {"type": "integer", "minimum": 0},
+        "type": {"type": ["string", "null"]}, "type_raw": {"type": ["integer", "null"]},
+        "attr": {"$ref": "#/$defs/hex"}, "attr2": {"$ref": "#/$defs/hex"}, "pitch": {"type": "integer"},
+        "attr_decoded": {"type": ["object", "null"]},
+        "pte_kind": {"type": ["string", "null"]}, "pte_kind_raw": {"type": ["integer", "null"]},
+        "pte_walk": {"enum": ["ok", "-", "?", "past_array", ""], "description": "The value 'ok' indicates valid runs, '-' indicates an unavailable array in legacy output, and '?' indicates an unreadable entry. The reader reports 'past_array' when the requested entries exceed the allowed bounds. An empty string means no walk was attempted."},
+        "pte_note": {"type": "string", "description": "Details of zero entries, invalid granularity or a page count discrepancy. An empty string indicates no additional diagnostic."},
+        "page_count": {"type": ["integer", "null"], "description": "Page count reported by the memory descriptor. This value alone does not establish the array size."},
+        "page_array_size": {"type": ["integer", "null"], "description": "Number of entries in the allocated page array, or null if unreadable or unavailable."},
+        "iova_state": {"enum": ["", "none", "ok", "?", "past_array"], "description": "For system memory, 'none' indicates no DMA mapping, 'ok' indicates a successful walk and '?' indicates unreadable data. The reader reports 'past_array' for a missing or exceeded array bound. An empty string means no walk was attempted."},
+        "iova_note": {"type": "string", "description": "Diagnostic for early termination at a zero entry. An empty string indicates no additional diagnostic."},
+        "pages": {"type": "integer", "minimum": 0},
+        "runs": {"type": "array", "items": {"$ref": "#/$defs/run"}},
+        "iova_runs": {"oneOf": [{"type": "null"}, {"type": "array", "items": {"$ref": "#/$defs/run"}}]},
+        "memdesc": {"$ref": "#/$defs/hex", "description": "Virtual address of the memory descriptor, which multiple Memory objects can share."},
+        "memdesc_root": {"$ref": "#/$defs/hex", "description": "Root of the parent descriptor chain. Check memdesc_root_verified before using it to identify an allocation."},
+        "resource_link_verified": {"type": "boolean", "description": "False when resource or client links fail local checks. The raw record cannot establish ownership."},
+        "memdesc_root_verified": {"type": "boolean", "description": "False when the reader could not verify the end of the parent chain. In that case memdesc_root holds the original descriptor."},
+        "dup_count": {"type": ["integer", "null"], "description": "MEMORY_DESCRIPTOR.DupCount"},
+        "memory_obj": {"$ref": "#/$defs/hex", "description": "the Memory object's VA (what dupListItem links point at)"},
+        "memdesc_owner": {"type": ["boolean", "null"], "description": "True for the Memory object that currently owns the descriptor. Ownership can transfer when the previous owner is destroyed."},
+        "dup_next": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}], "description": "Memory.dupListItem.pNext (0x0: never linked)"},
+        "dup_prev": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hex"}], "description": "Memory.dupListItem.pPrev"}
+      }
+    },
+    "resource_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verified",
+        "resource_ref",
+        "resource_address",
+        "client_rm",
+        "client_rs",
+        "checks",
+        "node_map_available",
+        "node_map"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean",
+          "const": true
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/hex"
+        },
+        "resource_address": {
+          "$ref": "#/$defs/hex"
+        },
+        "client_rm": {
+          "$ref": "#/$defs/hex"
+        },
+        "client_rs": {
+          "$ref": "#/$defs/hex"
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "resource_backref",
+            "ref_resource",
+            "ref_client",
+            "ref_handle",
+            "ref_class",
+            "node_key",
+            "client_base",
+            "client_handle",
+            "client_pid"
+          ],
+          "properties": {
+            "resource_backref": {
+              "type": "boolean",
+              "const": true
+            },
+            "ref_resource": {
+              "type": "boolean",
+              "const": true
+            },
+            "ref_client": {
+              "type": "boolean",
+              "const": true
+            },
+            "ref_handle": {
+              "type": "boolean",
+              "const": true
+            },
+            "ref_class": {
+              "type": "boolean",
+              "const": true
+            },
+            "node_key": {
+              "type": "boolean",
+              "const": true
+            },
+            "client_base": {
+              "type": "boolean",
+              "const": true
+            },
+            "client_handle": {
+              "type": "boolean",
+              "const": true
+            },
+            "client_pid": {
+              "type": "boolean",
+              "const": true
+            }
+          }
+        },
+        "node_map_available": {
+          "type": "boolean"
+        },
+        "node_map": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "node_map_available": {
+              "const": true
+            },
+            "node_map": {
+              "type": "boolean",
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "node_map_available": {
+              "const": false
+            },
+            "node_map": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    },
+    "process_route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pid",
+        "process",
+        "basis"
+      ],
+      "properties": {
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "process": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "const": "verified_observed_link"
+        }
+      }
+    },
+    "process_witness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pid", "process", "channel", "client", "resource", "channel_id", "vaspace", "fifo_instance_block",
+                   "instance_memdesc", "slot", "role", "subcontext_index", "pdb", "pdb_aperture", "ats", "resource_link"],
+      "properties": {
+        "pid": {"type": "integer", "minimum": 1}, "process": {"type": ["string", "null"]},
+        "channel": {"type": "string", "pattern": "^0x[0-9a-f]+$"}, "client": {"type": ["string", "null"]},
+        "resource": {"type": ["string", "null"]}, "channel_id": {"type": ["integer", "null"]},
+        "vaspace": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+        "fifo_instance_block": {"type": ["string", "null"]}, "instance_memdesc": {"type": ["string", "null"]},
+        "slot": {"type": ["integer", "null"]}, "role": {"enum": ["base", "selected_subcontext"]},
+        "subcontext_index": {"type": ["integer", "null"]}, "pdb": {"type": "string", "pattern": "^0x[0-9a-f]+$"},
+        "pdb_aperture": {"enum": ["VID", "SYS_COH", "SYS_NONCOH"]}, "ats": {"type": "boolean", "const": false},
+        "resource_link": {"$ref": "#/$defs/resource_link"}
+      }
+    },
+    "process_association": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "status", "pid", "process", "pids", "source", "reason", "heuristic", "witnesses", "route", "inventory_complete"],
+      "description": "Observed process association. Partial inventories can retain a verified route with null process fields. Ambiguous or unknown results never use a heuristic fallback. This association alone proves neither ownership nor execution.",
+      "properties": {
+        "schema": {"const": "nvforensics-process-association/0.2"},
+        "inventory_complete": {"type": "boolean"},
+        "route": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/process_route"}]},
+        "status": {"enum": ["resolved", "partial", "ambiguous", "unresolved"]}, "pid": {"type": ["integer", "null"]},
+        "process": {"type": ["string", "null"]}, "pids": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+        "source": {"const": "rm_channel"}, "reason": {"type": ["string", "null"]},
+        "heuristic": {"type": "object", "additionalProperties": false, "required": ["label", "pid", "comparison"],
+          "properties": {"label": {"type": ["string", "null"]}, "pid": {"type": ["integer", "null"]},
+            "comparison": {"enum": ["agree", "disagree", "heuristic_unknown", "multiple_structural_pids", "unresolved"]}}},
+        "witnesses": {"type": "array", "items": {"$ref": "#/$defs/process_witness"}}
+      },
+      "oneOf": [
+        {"properties": {"status": {"const": "resolved"}, "pid": {"type": "integer", "minimum": 1},
+                        "pids": {"minItems": 1, "maxItems": 1}, "witnesses": {"minItems": 1}, "reason": {"type": "null"},
+                        "inventory_complete": {"const": true}, "route": {"$ref": "#/$defs/process_route"}}},
+        {"properties": {"status": {"const": "partial"}, "pid": {"type": "null"}, "process": {"type": "null"},
+                        "pids": {"minItems": 1, "maxItems": 1}, "witnesses": {"minItems": 1}, "reason": {"type": "string"},
+                        "inventory_complete": {"const": false}, "route": {"$ref": "#/$defs/process_route"}}},
+        {"properties": {"status": {"const": "ambiguous"}, "pid": {"type": "null"}, "pids": {"minItems": 2}, "process": {"type": "null"}, "route": {"type": "null"}}},
+        {"properties": {"status": {"const": "unresolved"}, "pid": {"type": "null"}, "process": {"type": "null"}, "route": {"type": "null"}}}
+      ]
+    },
+    "process_summary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema", "source", "driver", "chip", "inventory_status", "channels", "cut", "unresolved_channels",
+                   "resolved_spaces", "partial_spaces", "ambiguous_spaces", "unresolved_spaces", "comparisons", "refusals"],
+      "properties": {
+        "schema": {"const": "nvforensics-process-association/0.2"}, "source": {"enum": ["same_analysis_rm_channels", "unavailable"]},
+        "driver": {"type": ["string", "null"]}, "chip": {"type": ["string", "null"]},
+        "inventory_status": {"type": "string"}, "channels": {"type": "integer", "minimum": 0}, "cut": {"type": "boolean"},
+        "unresolved_channels": {"type": "integer", "minimum": 0}, "resolved_spaces": {"type": "integer", "minimum": 0},
+        "partial_spaces": {"type": "integer", "minimum": 0}, "ambiguous_spaces": {"type": "integer", "minimum": 0}, "unresolved_spaces": {"type": "integer", "minimum": 0},
+        "comparisons": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "refusals": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "va_space": {
+      "type": "object",
+      "required": ["pdb", "pdb_aperture", "inst_blocks", "owner", "owners_bytes", "levels", "ptes", "missing",
+                   "vid", "sys", "va_range", "mappings"],
+      "properties": {
+        "pdb": {"$ref": "#/$defs/hex"}, "pdb_aperture": {"type": "string"},
+        "inst_blocks": {"type": "array", "items": {"type": "string"}},
+        "big_page_kib": {"oneOf": [{"type": "integer", "enum": [64, 128]}, {"type": "null"}], "description": "null for an unknown or disputed size"}, "adr_limit": {"$ref": "#/$defs/hex"},
+        "process_association": {"$ref": "#/$defs/process_association"},
+        "owner": {"type": "string", "description": "Legacy label based on allocation share or framebuffer view creation. Use process_association for the observed process link."},
+        "owners_bytes": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "vid_owner_straddles": {"type": "integer", "minimum": 0,
+                                 "description": "Video memory mappings that span multiple owner ranges or gaps."},
+        "levels": {"type": "object"}, "ptes": {"type": "object"}, "missing": {"type": "object"},
+        "anomalies": {"type": "array", "items": {"$ref": "#/$defs/anomaly"}, "description": "{code, detail, count}"},
+        "kinds": {"type": "object"}, "peer_pages": {"type": "integer"},
+        "complete": {"type": "boolean", "description": "false when a budget stopped the walk or conflicting page sizes prevented it (see anomalies)"},
+        "aliased_tables": {"oneOf": [{"type": "integer"}, {"type": "null"}], "description": "reads of a table already read at the same level: one table referenced from several entries, each reference mapping its own VA range (kept)"},
+        "sys_translation": {"oneOf": [{"type": "null"}, {"enum": ["iova", "identity"]}]},
+        "vid": {"type": "object", "required": ["pages", "bytes"]},
+        "sys": {"type": "object", "required": ["pages", "bytes", "translated"],
+                "description": "In version 0.15.0 and later, pages and translated count 4 KiB pages, including translated pages in partial mappings. The aliases are pages_4k and translated_4k. The fields mappings, translated_mappings, noncontiguous and partially_translated count mappings. Earlier maps may use different units.",
+                "properties": {"pages": {"type": "integer"}, "bytes": {"type": "integer"}, "translated": {"type": "integer"},
+                               "mappings": {"type": "integer"}, "translated_mappings": {"type": "integer"},
+                               "pages_4k": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+                               "translated_4k": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+                               "noncontiguous": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+                               "partially_translated": {"oneOf": [{"type": "integer"}, {"type": "null"}]}}},
+        "va_range": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/range"}]},
+        "format": {"type": "object"},
+        "view": {"type": "object", "required": ["h_client", "h_resource", "class", "allocation"],
+                 "description": "Mappings cover each byte of a framebuffer view exactly once. The owner label describes the client that created the view. It does not establish ownership of the mapped bytes. When multiple views match, the first by client and handle is shown and the rest appear in also. The label 'several FB views' indicates different clients.",
+                 "properties": {"h_client": {"type": "string"}, "h_resource": {"type": "string"},
+                                "class": {"type": "string"},
+                                "allocation": {"oneOf": [{"type": "string"}, {"type": "null"}]},
+                                "also": {"type": "array", "items": {"type": "object",
+                                         "required": ["h_client", "h_resource", "class", "allocation"],
+                                         "properties": {"h_client": {"type": "string"}, "h_resource": {"type": "string"},
+                                                        "class": {"type": "string"},
+                                                        "allocation": {"oneOf": [{"type": "string"}, {"type": "null"}]}}}}}},
+        "mappings": {"type": "array", "items": {
+          "type": "object",
+          "required": ["va", "size", "ap", "pa", "kind"],
+          "properties": {
+            "va": {"$ref": "#/$defs/hex"}, "size": {"type": "integer"}, "ap": {"type": "string"},
+            "pa": {"$ref": "#/$defs/hex"}, "kind": {"$ref": "#/$defs/hex"},
+            "volatile": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+            "read_only": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+            "comptag": {"oneOf": [{"type": "integer"}, {"type": "null"}]},
+            "phys": {"$ref": "#/$defs/hex"},
+            "phys_pages": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/hex"}, {"type": "null"}]},
+                           "description": "Host page addresses for a larger system-memory mapping with discontinuous or incomplete translations. The list uses one entry per 4 KiB page. No single physical base is reported."},
+            "phys_note": {"type": "string"},
+            "owner_ranges": {"type": "array", "description": "Ranges within a video memory mapping. Each range gives a physical address, byte size and owner. Null marks uncovered bytes. A single owner field applies only to a mapping wholly assigned to one owner.",
+                             "items": {"type": "object", "required": ["pa", "size", "owner"],
+                                       "properties": {"pa": {"$ref": "#/$defs/hex"}, "size": {"type": "integer", "minimum": 1},
+                                                      "owner": {"oneOf": [{"type": "null"},
+                                                                 {"type": "object", "required": ["h_resource", "pid", "process"],
+                                                                  "properties": {"h_resource": {"$ref": "#/$defs/hex"},
+                                                                                 "pid": {"type": "integer"},
+                                                                                 "process": {"type": "string"}}}]}}}},
+            "owner": {"type": "object", "required": ["h_resource", "pid", "process"],
+                      "properties": {"h_resource": {"$ref": "#/$defs/hex"}, "pid": {"type": "integer"},
+                                     "process": {"type": "string"}}}
+          }}}
+      }
+    }
+  }
+}

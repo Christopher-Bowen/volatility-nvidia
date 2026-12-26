@@ -1,0 +1,29 @@
+{
+  "schema": "nvforensics/gpu-memory-map",
+  "capture": {
+    "id": "synthetic-one-client",
+    "ram": {"path": "mock-ram", "size": 65536},
+    "vram": {"path": "mock-vram", "regions": []},
+    "driver": {"tag": "mock-driver"},
+    "gpu": {"chip": "mock-gpu", "fb_size": "0x100000"},
+    "kernel": {"dtb": "0x1000", "kaslr": "0x0", "levels": 4}
+  },
+  "producer": {"tool": "example", "version": "1.0.0", "inputs": {}},
+  "clients": [
+    {
+      "h_client": "0x1",
+      "pid": 42,
+      "process": "mock-client",
+      "thread": "mock-worker",
+      "rm_client": "0x2000",
+      "rs_client": "0x3000",
+      "refs": 0
+    }
+  ],
+  "resources": [],
+  "attribution": {"rule": "none", "fb_owners_kept": 0, "fb_owners_dropped": 0},
+  "va_spaces": [],
+  "iommu": {"vtd": null, "rm_map": {"objects": 0, "pages": 0}},
+  "host": [],
+  "checks": {"three_way": {}, "missing_total": 0}
+}

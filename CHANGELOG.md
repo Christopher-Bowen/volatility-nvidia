@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.0.1
+
+- The `nvforensics` library and 13 Volatility 3 plugins under `linux.nvidia.*`: info, facts, resources,
+  clients, iova, uva, vaspaces, gmmu, fbmap, translate, dump, map and scan.
+- The GpuMemoryMap document (schema 1.0.0) written by `linux.nvidia.map.Map`, with the `nvf-*` command-line
+  helpers for checking and summarising it.
+- External driver profiles. The [builder](tools/profile/README.md) in the source distribution generates
+  the symbol file, RM tables, GMMU formats and layout checks for an NVIDIA open-driver release.
+  No prebuilt profiles ship with the project.
+- The [hardware table generator](tools/channels/REBUILD.md) and pinned reference lists for rebuilding
+  the three channel hardware tables from the source distribution.
+- The driver contract and [guidance for checking driver compatibility](compat/compat.md).
+- Host IOMMU decoding for Intel VT-d.
+- Synthetic maps for testing schema validation without memory images.
+
+### Corrections
+
+- Preserve observed framebuffer ranges when allocation references share one owner.
+- Bound pending GPU-format traversal work before allocating child entries.
+- Preserve VT-d table aliases while detecting ancestor cycles and limiting total work.
+- Mark unmatched comparisons as unverified when VT-d coverage is incomplete or unknown.
+  New maps include optional coverage metadata; earlier maps remain readable.
+- Preserve saved optional Volatility settings unless explicitly overridden on the command line.
+- Distinguish JSON booleans from numbers in record checks and unavailable boot identity from a readable zero value.
+- Validate profile filename components and refuse preexisting output destinations.

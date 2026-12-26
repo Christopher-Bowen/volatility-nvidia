@@ -1,0 +1,828 @@
+# Offline NVIDIA driver layout contract
+#
+# nvf-contract checks this reference layout against the supplied symbol files.
+# For profiles built from the driver core object, Linux interface symbols may
+# be unavailable. Optional entries report missing information without failing.
+#
+# An item and aspect in literals identify a reader assumption that must hold.
+# Other layout differences can be reported as warnings or alternative routes.
+# The profile supplies the generated tables for constant and class ID checks.
+# See contract/README.md for the command and status definitions.
+
+contract: nvidia_core
+version: 7
+module: nvidia.ko
+reference_tag: "570.133.07"
+pointer_size: 8
+endian: little
+
+# Assumptions embedded in the readers
+literals:
+  # The reader uses fixed-width elements for the following arrays.
+  - { item: nvoc/NVOC_CASTINFO.relatives, aspect: type, file: nvforensics/vol/nvoc.py,
+      pattern: 'self\.o_cast_rel \+ 8 \* i', reason: "relatives[i] read as 8-byte pointers" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._pteArray, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'if self\.pte_size != 8:', reason: "RmPhysAddr must match the 64-bit read width." }
+  - { item: memdesc/IOVAMAPPING.iovaArray, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'arr0 \+ i \* self\.pte_size', reason: "entries read with the pteArray's entry size (both RmPhysAddr)" }
+  # The type must match the width used by the reader.
+  - { item: memdesc/MEMORY_DESCRIPTOR.PageCount, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\.sp\.u64\(md \+ self\.o_md_pagecount\)', reason: "PageCount is a 64-bit IOVA bound and the fallback bound for the page array." }
+  - { item: memdesc/MEMORY_DESCRIPTOR.pageArraySize, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\.sp\.u64\(md \+ self\.o_md_arraysize\)', reason: "pageArraySize supplies a 64-bit page array bound when present." }
+  - { item: memdesc/MEMORY_DESCRIPTOR.Size, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u64\(md \+ self\.o_md_size\)', reason: "Size read as u64" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.PteAdjust, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(md \+ self\.o_md_adjust\)', reason: "PteAdjust read as u32" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._flags, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u64\(md \+ self\.o_md_flags\)', reason: "_flags read as u64 (the contiguous bit)" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.pageArrayGranularity, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(md \+ self\.o_md_gran\)', reason: "pageArrayGranularity read as u32" }
+  - { item: memdesc/Memory.Pitch, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(mem \+ self\.o_mem_pitch\)', reason: "Pitch read as u32" }
+  - { item: memdesc/Memory.Attr, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(mem \+ self\.o_mem_attr\)', reason: "Attr read as u32" }
+  - { item: memdesc/Memory.Attr2, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(mem \+ self\.o_mem_attr2\)', reason: "Attr2 read as u32" }
+  - { item: memdesc/Memory.Type, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(mem \+ self\.o_mem_type\)', reason: "Type read as u32" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._addressSpace, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(md \+ self\.o_md_as\)', reason: "_addressSpace read as u32 (the aperture, decoded by the tag's table)" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._pteKind, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\._u32\(md \+ self\.o_md_kind\)', reason: "_pteKind read as u32" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.DupCount, aspect: type, file: nvforensics/vol/rmwalk.py,
+      pattern: 'self\.sp\.u32\(md \+ self\.o_md_dup\)', reason: "DupCount is a 32-bit reference count." }
+  - { item: pma/PMA.pRegDescriptors, aspect: stride, stride: 8, file: nvforensics/vol/pma.py,
+      pattern: 'f\(pma_t, "pRegDescriptors"\) \+ 8 \* i', reason: "Region descriptor pointers are eight bytes apart. The profile supplies PMA_REGION_SIZE." }
+  - { item: pma/PMA.pRegions, aspect: stride, stride: 8, file: nvforensics/vol/pma.py,
+      pattern: 'f\(pma_t, "pRegions"\) \+ 8 \* i', reason: "regmap pointers read 8 bytes apart (the count is the tag's PMA_REGION_SIZE)" }
+  - { item: pma/PMA_REGMAP.map, aspect: stride, stride: 8, file: nvforensics/vol/pma.py,
+      pattern: 'f\(map_t, "map"\) \+ 8 \* k', reason: "Bitmap pointers are eight bytes apart. The profile supplies PMA_BITS_PER_PAGE." }
+  - { item: pma/PMA_REGMAP.map, aspect: pointee, pointee: 8, file: nvforensics/vol/pma.py,
+      pattern: 'view\.read\(p, 8 \* length\)', reason: "each bitmap is mapLength NvU64 words" }
+  - { item: nvoc/NVOC_CLASS_INFO.classId, aspect: storage, storage: "unsigned int", file: nvforensics/vol/nvoc.py,
+      pattern: 'cid = self\._u32\(info \+ self\.o_ci_id\)',
+      reason: "The reader extracts the class ID using the bitfield boundaries in the symbol file." }
+  # Hardware formats and reader limits
+  - { file: nvforensics/rm/pma.py, pattern: 'STATE_BYTE_BITS = 8',
+      source: "code", reason: "Each frame has one byte for its state. The reader reports or refuses states outside that width." }
+  - { file: nvforensics/vol/nvoc.py, pattern: '_SCAN_MAX_BACK = 0x1000',
+      source: "v17", reason: "Maximum backward search distance for the RTTI pointer." }
+  - { file: nvforensics/vol/nvoc.py, pattern: '_SCAN_MAX_CLASS = 0x10000',
+      source: "v17", reason: "Upper bound on NVOC_CLASS_INFO.size." }
+  - { file: nvforensics/vol/nvoc.py, pattern: '_MAX_RELATIVES = 64',
+      source: "code", reason: "The reader reports truncated class relationships when this limit is exceeded." }
+  - { file: nvforensics/scan/nvoc.py, pattern: 'WORD = 8',
+      source: "kernel allocators", reason: "the object scan looks for an object's first word at 8-byte-aligned addresses only: kmalloc and vmalloc align every object to at least that" }
+  - { file: nvforensics/addr.py, pattern: '\(1 << 64\) - \(1 << \(virtual_bits - 1\)\) <= v < \(1 << 64\)',
+      source: "x86-64 canonical addressing", reason: "The selected layer supplies the address width for sign extension of kernel pointers." }
+  - { file: nvforensics/rm/walk.py, pattern: 'MASK48 = \(1 << 48\) - 1',
+      source: "Volatility", reason: "The walk restores canonical high address bits for masked pointers." }
+  - { file: nvforensics/rm/legacy_v17.py, pattern: 'V17_MAX_PTES = 1 << 18',
+      source: "v17", reason: "The legacy output format limits how many page table entries it can display." }
+  - { file: nvforensics/gmmu/spaces.py, pattern: 'Format\.for_chip\(chip, 16, tag\)',
+      source: "RAMIN BIG_PAGE_SIZE", reason: "The instance block selects the 64 KiB or 128 KiB big-page format." }
+  - { file: nvforensics/gmmu/spaces.py, pattern: 'Format\.for_chip\(chip, 17, tag\)',
+      source: "RAMIN BIG_PAGE_SIZE", reason: "the 128 KiB big-page format" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'ADDR = 0x000FFFFFFFFFF000',
+      source: "Intel VT-d", reason: "the address field of root, context and second-level entries (bits 51:12)" }
+  - { file: nvforensics/iommu/vtd.py, pattern: '\(self\.ecap >> 43\) & 1',
+      source: "Intel VT-d", reason: "ECAP.SMTS (scalable mode)" }
+  - { file: nvforensics/iommu/vtd.py, pattern: '\(e >> 7\) & 1',
+      source: "Intel VT-d", reason: "second-level PS (a large page at levels 2 and 3)" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'struct\.unpack_from\("<Q", data, i \* 8\)',
+      source: "Intel VT-d", reason: "512 eight-byte entries per table page" }
+  - { file: nvforensics/iommu/vtd.py, pattern: '(?m)^[ \t]*context_entry_pa = ctx_pa \+ devfn \* 16[ \t]*(?:#.*)?$',
+      source: "Intel VT-d", reason: "16-byte context entries, one per devfn" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'invalid\.record\(table_pa \+ i \* 8, level, e\)',
+      source: "Intel VT-d", reason: "64-bit second-level table entries: report the physical address of a rejected leaf" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'tt=\(clo >> 2\) & 3, slpt=clo & ADDR, aw=chi & 7',
+      source: "Intel VT-d", reason: "context entry TT (3:2), SLPTPTR, AW (66:64)" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'did=\(chi >> 8\) & 0xFFFF',
+      source: "Intel VT-d", reason: "context entry domain id (87:72)" }
+  - { file: nvforensics/iommu/vtd.py, pattern: '(?m)^[ \t]*root_entry_pa = u\.root_pa \+ bus \* 16[ \t]*(?:#.*)?$',
+      source: "Intel VT-d", reason: "16-byte root entries, one per bus" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'TT_PASS_THROUGH, TT_RESERVED = 2, 3',
+      source: "Intel VT-d", reason: "legacy context TT: 0 and 1 translate, 2 is pass-through, 3 is reserved" }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'AW_LEVELS = \{1: 3, 2: 4, 3: 5\}',
+      source: "Intel VT-d", reason: "Context AW selects three, four or five levels for 39-, 48- or 57-bit addresses." }
+  - { file: nvforensics/iommu/vtd.py, pattern: 'PCI_MAX = 0xFF',
+      source: "PCI", reason: "an 8-bit bus and an 8-bit devfn index the 256-entry root and context tables" }
+
+  # The reader requires the following field widths.
+  - { item: client_list/ListNode.pNext, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(node\ \+\ self\.o_ln_next\)',
+      reason: "read as a 64-bit word" }
+  - { item: client_list/RmClient.ProcID, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: '_u32\(rm\ \+\ self\.o_rm_pid\)',
+      reason: "read as a 32-bit word" }
+  - { item: client_list/RmClientList.real.base.nodeOffset, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'u32\(self\.base\ \+\ self\.o_list_nodeoff\)',
+      reason: "read as a 32-bit word" }
+  - { item: client_list/RmClientList.real.base.pHead, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(self\.base\ \+\ self\.o_list_head\)',
+      reason: "read as a 64-bit word" }
+  - { item: client_list/RsClient.hClient, aspect: width, width: 4, file: nvforensics/vol/objscan.py, pattern: 'u32\(rs\ \+\ o_hc\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._pIommuMappings, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(md\ \+\ self\.o_md_iommu\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._pParentDescriptor, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'u64\(md\ \+\ self\.o_md_parent\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.pHeap, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'u64\(md\ \+\ self\.o_md_heap\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/Memory.pMemDesc, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(mem\ \+\ self\.o_mem_md\)',
+      reason: "read as a 64-bit word" }
+  - { item: nvoc/NVOC_CASTINFO.numRelatives, aspect: width, width: 4, file: nvforensics/vol/nvoc.py, pattern: '_u32\(cast\ \+\ self\.o_cast_n\)',
+      reason: "read as a 32-bit word" }
+  - { item: nvoc/NVOC_CLASS_DEF.pCastInfo, aspect: width, width: 8, file: nvforensics/vol/nvoc.py, pattern: '_required_kptr\(cdef\ \+\ self\.o_cdef_cast\)',
+      reason: "read as a 64-bit word" }
+  - { item: nvoc/NVOC_CLASS_INFO.name, aspect: width, width: 8, file: nvforensics/vol/nvoc.py, pattern: '_required_kptr\(info\ \+\ self\.o_ci_name\)',
+      reason: "read as a 64-bit word" }
+  - { item: nvoc/NVOC_CLASS_INFO.size, aspect: width, width: 4, file: nvforensics/vol/nvoc.py, pattern: '_u32\(info\ \+\ self\.o_ci_size\)',
+      reason: "read as a 32-bit word" }
+  - { item: nvoc/NVOC_RTTI.offset, aspect: width, width: 4, file: nvforensics/vol/nvoc.py, pattern: '_u32\(r\ \+\ self\.o_rtti_off\)',
+      reason: "read as a 32-bit word" }
+  - { item: nvoc/NVOC_RTTI.pClassDef, aspect: width, width: 8, file: nvforensics/vol/nvoc.py, pattern: '_required_kptr\(rel\ \+\ self\.o_rtti_cdef\)',
+      reason: "read as a 64-bit word" }
+  - { item: nvoc/RsResource.__nvoc_rtti, aspect: width, width: 8, file: nvforensics/vol/objscan.py, pattern: '_kptr\(rs\ \+\ self\.nv\.o_rs_rtti\)',
+      reason: "read as a 64-bit word" }
+  - { item: nvoc/RsResource.pResourceRef, aspect: width, width: 8, file: nvforensics/vol/objscan.py, pattern: 'u64\(rs\ \+\ o_ref\)',
+      reason: "read as a 64-bit word" }
+  - { item: resource_tree/MapBase.nodeOffset, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'u32\(rs\ \+\ self\.o_rs_map\ \+\ self\.o_map_nodeoff\)',
+      reason: "read as a 32-bit word" }
+  - { item: resource_tree/MapBase.pRoot, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(rs\ \+\ self\.o_rs_map\ \+\ self\.o_map_root\)',
+      reason: "read as a 64-bit word" }
+  - { item: resource_tree/MapNode.key, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(node\ \+\ self\.o_key\)',
+      reason: "read as a 64-bit word" }
+  - { item: resource_tree/MapNode.pMap, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'u64\(node\ \+\ self\.o_node_map\)',
+      reason: "read as a 64-bit word" }
+  - { item: resource_tree/MapNode.pParent, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(node\ \+\ self\.o_parent\)',
+      reason: "read as a 64-bit word" }
+  - { item: resource_tree/RsResourceRef.hResource, aspect: width, width: 4, file: nvforensics/vol/objscan.py, pattern: 'u32\(ref\ \+\ o_h\)',
+      reason: "read as a 32-bit word" }
+  - { item: resource_tree/RsResourceRef.internalClassId, aspect: width, width: 4, file: nvforensics/vol/objscan.py, pattern: 'u32\(ref\ \+\ o_cid\)',
+      reason: "read as a 32-bit word" }
+  - { item: resource_tree/RsResourceRef.pClient, aspect: width, width: 8, file: nvforensics/vol/objscan.py, pattern: 'u64\(ref\ \+\ o_pcl\)',
+      reason: "read as a 64-bit word" }
+  # The type name and the byte width must both match.
+  - { item: memdesc/MEMORY_DESCRIPTOR.PageCount, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'self\.sp\.u64\(md \+ self\.o_md_pagecount\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.pageArraySize, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'self\.sp\.u64\(md \+ self\.o_md_arraysize\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.Size, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u64\(md \+ self\.o_md_size\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.PteAdjust, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(md \+ self\.o_md_adjust\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._flags, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u64\(md \+ self\.o_md_flags\)',
+      reason: "read as a 64-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.pageArrayGranularity, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(md \+ self\.o_md_gran\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/Memory.Pitch, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(mem \+ self\.o_mem_pitch\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/Memory.Attr, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(mem \+ self\.o_mem_attr\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/Memory.Attr2, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(mem \+ self\.o_mem_attr2\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/Memory.Type, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(mem \+ self\.o_mem_type\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._addressSpace, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(md \+ self\.o_md_as\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR._pteKind, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\._u32\(md \+ self\.o_md_kind\)',
+      reason: "read as a 32-bit word" }
+  - { item: memdesc/MEMORY_DESCRIPTOR.DupCount, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'self\.sp\.u32\(md \+ self\.o_md_dup\)',
+      reason: "read as a 32-bit word" }
+  - { item: nvoc/NVOC_CLASS_INFO.classId, aspect: width, width: 4, file: nvforensics/vol/nvoc.py, pattern: 'cid = self\._u32\(info \+ self\.o_ci_id\)',
+      reason: "read as a 32-bit word" }
+  # The reader uses one byte for each NvBool field.
+  - { item: scan/RsClient.bActive, aspect: width, width: 1, file: nvforensics/vol/objscan.py, pattern: 'read\(rs\ \+\ o_act,\ 1\)',
+      reason: "read as one byte (NvBool)" }
+  - { item: memdesc/Memory.isMemDescOwner, aspect: width, width: 1, file: nvforensics/vol/rmwalk.py, pattern: 'read\(mem\ \+\ self\.o_mem_owner,\ 1\)',
+      reason: "read as one byte (NvBool)" }
+  - { item: pma/PMA_REGION_DESCRIPTOR.bProtected, aspect: width, width: 1, file: nvforensics/vol/pma.py, pattern: 'read\(d\ \+\ f\("PMA_REGION_DESCRIPTOR",\ "bProtected"\),\ 1\)',
+      reason: "read as one byte (NvBool)" }
+  - { item: resource_tree/RsResourceRef.pParentRef, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: '_u64\(ref\ \+\ self\.o_ref_ppar\)',
+      reason: "read as a 64-bit word" }
+  - { item: resource_tree/RsResourceRef.pResource, aspect: width, width: 8, file: nvforensics/vol/objscan.py, pattern: 'u64\(ref\ \+\ o_pres\)',
+      reason: "read as a 64-bit word" }
+
+  # Fields read through loops and helper functions
+  - { item: resource_tree/MapNode.pLeft, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'f\("MapNode", "pLeft"\)',
+      reason: "read as a 64-bit word (self.o_children)" }
+  - { item: resource_tree/MapNode.pRight, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'f\("MapNode", "pRight"\)',
+      reason: "read as a 64-bit word (self.o_children)" }
+  - { item: memdesc/memCircularListItem.pNext, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'f\("memCircularListItem", "pNext"\)',
+      reason: "read as a 64-bit word (the dup ring, _dup_ring)" }
+  - { item: memdesc/memCircularListItem.pPrev, aspect: width, width: 8, file: nvforensics/vol/rmwalk.py, pattern: 'f\("memCircularListItem", "pPrev"\)',
+      reason: "read as a 64-bit word (the dup ring, _dup_ring)" }
+  - { item: client_list/RmClientList.real.base.count, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'f\("RmClientList", "real\.base\.count"\)',
+      reason: "read as a 32-bit word (_check_count)" }
+  - { item: resource_tree/MapBase.count, aspect: width, width: 4, file: nvforensics/vol/rmwalk.py, pattern: 'f\("MapBase", "count"\)',
+      reason: "read as a 32-bit word (_check_count)" }
+
+sections:
+
+  # Resource Manager client list
+  client_list:
+    symbols:
+      g_clientListBehindGpusLock: { baseline: 0x8e40, type: "union RmClientList",
+        note: "Module-relative symbol offset. The plugin accepts the virtual address in the image as --base." }
+      g_osInfoList:   { required: false, baseline: 0x8dc0, note: "Optional client list symbol for the Info plugin." }
+      g_userInfoList: { required: false, baseline: 0x8e00 }
+    types:
+      RmClientList:
+        size: 0x30
+        fields:
+          real: { offset: 0x0, type: "struct NonIntrusiveList" }
+          real.base.pHead: { offset: 0x0 }
+          real.base.count: { offset: 0x10, type: "unsigned int" }
+          real.base.nodeOffset: { offset: 0x14, type: "int" }
+      NonIntrusiveList: { size: 0x30, fields: { base: { offset: 0x0, type: "struct ListBase" } } }
+      ListBase:
+        size: 0x20
+        fields:
+          pHead: { offset: 0x0 }
+          pTail: { offset: 0x8 }
+          count: { offset: 0x10, type: "unsigned int" }
+          nodeOffset: { offset: 0x14, type: "int" }
+      ListNode:
+        size: 0x18            # the value (RmClient*) sits at node + sizeof(ListNode): read through the ISF
+        fields:
+          pPrev: { offset: 0x0 }
+          pNext: { offset: 0x8 }
+          pList: { offset: 0x10, required: false, note: "This back pointer is optional and depends on the driver build configuration." }
+      RmClient:
+        size: 0x2f8
+        fields:
+          __nvoc_rtti: { offset: 0x0 }
+          __nvoc_base_RsClient: { offset: 0x10, type: "struct RsClient" }
+          cachedPrivilege: { offset: 0x140 }
+          bIsRootNonPriv: { offset: 0x144 }
+          ProcID: { offset: 0x148, type: "unsigned int" }
+          name: { offset: 0x1d0, type: "char[100]" }
+      RsClient:
+        size: 0x118
+        fields:
+          __nvoc_rtti: { offset: 0x0 }
+          hClient: { offset: 0x50, type: "unsigned int" }
+          resourceMap: { offset: 0x60, type: "union RsRefMap" }
+          resourceMap.real.base.pRoot: { offset: 0x60, note: "the map's root MapNode*" }
+          resourceMap.real.base.nodeOffset: { offset: 0x68, type: "int" }
+          resourceMap.real.base.count: { offset: 0x6c, type: "unsigned int" }
+
+  # Per-client resource map
+  resource_tree:
+    types:
+      MapBase:
+        size: 0x18
+        fields:
+          pRoot: { offset: 0x0 }
+          nodeOffset: { offset: 0x8, type: "int" }
+          count: { offset: 0xc, type: "unsigned int" }
+      MapNode:
+        size: 0x30            # RsResourceRef at node + sizeof(MapNode) (0x30: PORT_IS_CHECKED_BUILD, pMap present)
+        fields:
+          key: { offset: 0x0 }
+          pParent: { offset: 0x8 }
+          pLeft: { offset: 0x10 }
+          pRight: { offset: 0x18 }
+          bIsRed: { offset: 0x20 }
+          pMap: { offset: 0x28, required: false, note: "When present, this pointer identifies the map containing the node." }
+      RsResourceRef:
+        size: 0x238
+        fields:
+          pClient: { offset: 0x0 }
+          pResource: { offset: 0x8 }
+          hResource: { offset: 0x10, type: "unsigned int" }
+          pParentRef: { offset: 0x18 }
+          internalClassId: { offset: 0x140, type: "unsigned int" }
+
+  # NVOC object types
+  nvoc:
+    types:
+      NVOC_RTTI:
+        size: 0x18
+        fields:
+          pClassDef: { offset: 0x0 }
+          dtor: { offset: 0x8 }
+          offset: { offset: 0x10, type: "unsigned int" }
+      NVOC_CLASS_DEF:
+        size: 0x30
+        fields:
+          classInfo: { offset: 0x0, type: "struct NVOC_CLASS_INFO" }
+          objCreatefn: { offset: 0x18 }
+          pCastInfo: { offset: 0x20 }
+          pExportInfo: { offset: 0x28 }
+      NVOC_CLASS_INFO:
+        size: 0x18
+        fields:
+          size: { offset: 0x0, type: "unsigned int" }
+          classId: { offset: 0x4, type: "unsigned int", note: "Read the class ID using its declared bit width and position." }
+          providerId: { offset: 0x8 }
+          name: { offset: 0x10, type: "char *", note: "If the class name is absent, the reader can identify a class by size only when the size is unique." }
+      NVOC_CASTINFO:
+        size: 0x8
+        fields:
+          numRelatives: { offset: 0x0, type: "unsigned int" }
+          relatives: { offset: 0x8, type: "struct NVOC_RTTI *[0]", note: "flexible array" }
+      Object: {}
+      RsResource:
+        size: 0x70
+        fields:
+          __nvoc_rtti: { offset: 0x0 }
+          pResourceRef: { offset: 0x50 }
+      RmResourceCommon: { size: 0x10 }
+      RmResource:
+        size: 0xb8
+        fields:
+          __nvoc_base_RsResource: { offset: 0x10, type: "struct RsResource" }
+          __nvoc_base_RmResourceCommon: { offset: 0x80 }
+    # The RTTI pointer may also be a member of a metadata union at offset zero.
+    rtti_at_zero:
+      - RmClient
+      - RsClient
+      - RsResource
+      - RmResource
+      - Memory
+      - StandardMemory
+      - VideoMemory
+      - SystemMemory
+      - OsDescMemory
+      - PhysicalMemory
+      - VirtualMemory
+      - OBJSYS
+      - KernelChannel
+      - OBJGPU
+      - OBJVASPACE
+    # Offsets of embedded base objects in the reference layout.
+    casts:
+      - { derived: VideoMemory,    base: Memory,     baseline: 0x20 }
+      - { derived: VideoMemory,    base: RsResource, baseline: 0x40 }
+      - { derived: SystemMemory,   base: Memory,     baseline: 0x20 }
+      - { derived: SystemMemory,   base: RsResource, baseline: 0x40 }
+      - { derived: VirtualMemory,  base: Memory,     baseline: 0x20 }
+      - { derived: VirtualMemory,  base: RsResource, baseline: 0x40 }
+      - { derived: StandardMemory, base: Memory,     baseline: 0x10 }
+      - { derived: OsDescMemory,   base: Memory,     baseline: 0x10 }
+      - { derived: OsDescMemory,   base: RsResource, baseline: 0x30 }
+      - { derived: PhysicalMemory, base: Memory,     baseline: 0x10 }
+      - { derived: PhysicalMemory, base: RsResource, baseline: 0x30 }
+      - { derived: Memory,         base: RsResource, baseline: 0x20 }
+      - { derived: RmResource,     base: RsResource, baseline: 0x10 }
+      - { derived: RmClient,       base: RsClient,   baseline: 0x10 }
+    # The reader resolves class definitions from the module in the image.
+    symbols:
+      __nvoc_class_def_VideoMemory: { baseline: 0x5170e0, type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_SystemMemory: { baseline: 0x513020, type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_OsDescMemory: { baseline: 0x506840, type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_PhysicalMemory: { type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_VirtualMemory: { type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_RmClient: { baseline: 0x4e7420, type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_RmClientResource: { type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_KernelChannel: { baseline: 0x4faec0, type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_VaSpaceApi: { type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_MmuFaultBuffer: { baseline: 0x504460, type: "struct NVOC_CLASS_DEF" }
+      __nvoc_class_def_NvfbcSession: { required: false, baseline: 0x505fe0, type: "struct NVOC_CLASS_DEF", note: "Optional class definition." }
+    class_ids:
+      VideoMemory: 0xed948f
+      SystemMemory: 0x7a98
+      OsDescMemory: 0xb3dacd
+      PhysicalMemory: 0x5fccf2
+      VirtualMemory: 0x2aea5c
+      RmClientResource: 0x37a701
+      KernelChannel: 0x5d8d70
+      VaSpaceApi: 0xcd048b
+      MmuFaultBuffer: 0x7e1829
+
+  # Object scan
+  # These entries cover a subset of the classes that Scan can encounter.
+  # A passing check cannot establish that all other classes have the same
+  # layout across driver builds.
+  scan:
+    types:
+      RsClient:
+        fields:
+          bActive: { offset: 0x58, type: "unsigned char", required: false }
+      RmClient:
+        fields:
+          __nvoc_pbase_Object: { offset: 0x128, required: false }
+          __nvoc_pbase_RsClient: { offset: 0x130, required: false }
+          __nvoc_pbase_RmClient: { offset: 0x138, required: false }
+      RmClientResource:
+        fields:
+          __nvoc_pbase_Object: { offset: 0x100, required: false }
+          __nvoc_pbase_RsResource: { offset: 0x108, required: false }
+          __nvoc_pbase_RsClientResource: { offset: 0x110, required: false }
+          __nvoc_pbase_RmResourceCommon: { offset: 0x118, required: false }
+          __nvoc_pbase_INotifier: { offset: 0x120, required: false }
+          __nvoc_pbase_Notifier: { offset: 0x128, required: false }
+          __nvoc_pbase_RmClientResource: { offset: 0x130, required: false }
+      VideoMemory:
+        fields:
+          __nvoc_pbase_Object: { offset: 0x288, required: false }
+          __nvoc_pbase_RsResource: { offset: 0x290, required: false }
+          __nvoc_pbase_RmResourceCommon: { offset: 0x298, required: false }
+          __nvoc_pbase_RmResource: { offset: 0x2a0, required: false }
+          __nvoc_pbase_Memory: { offset: 0x2a8, required: false }
+          __nvoc_pbase_StandardMemory: { offset: 0x2b0, required: false }
+          __nvoc_pbase_VideoMemory: { offset: 0x2b8, required: false }
+      SystemMemory:
+        fields:
+          __nvoc_pbase_Object: { offset: 0x288, required: false }
+          __nvoc_pbase_RsResource: { offset: 0x290, required: false }
+          __nvoc_pbase_RmResourceCommon: { offset: 0x298, required: false }
+          __nvoc_pbase_RmResource: { offset: 0x2a0, required: false }
+          __nvoc_pbase_Memory: { offset: 0x2a8, required: false }
+          __nvoc_pbase_StandardMemory: { offset: 0x2b0, required: false }
+          __nvoc_pbase_SystemMemory: { offset: 0x2b8, required: false }
+
+  # Memory descriptors, page arrays and IOVA mappings
+  memdesc:
+    types:
+      Memory:
+        size: 0x238
+        fields:
+          __nvoc_base_RmResource: { offset: 0x10 }
+          Length: { offset: 0x150 }
+          pMemDesc: { offset: 0x168 }
+          Attr: { offset: 0x1d8, type: "unsigned int" }
+          Attr2: { offset: 0x1dc, type: "unsigned int" }
+          Pitch: { offset: 0x1e0, type: "unsigned int", note: "read as u32" }
+          Type: { offset: 0x1e4, type: "unsigned int" }
+          isMemDescOwner: { offset: 0x170, type: "unsigned char", required: false, note: "Marks the Memory object that owns the descriptor. Without this flag the reader skips the duplicate ring check." }
+          pGpu: { offset: 0x140, type: "struct OBJGPU *", note: "GPU associated with the object." }
+          dupListItem: { offset: 0x178, type: "struct memCircularListItem", required: false, note: "Links Memory objects that share a descriptor. Without this link the reader skips the duplicate ring check." }
+      memCircularListItem:
+        size: 0x10
+        fields:
+          pNext: { offset: 0x0 }
+          pPrev: { offset: 0x8 }
+      MEMORY_DESCRIPTOR:
+        size: 0x178
+        fields:
+          _flags: { offset: 0x8, type: "long long unsigned int", note: "read as u64 (the PHYSICALLY_CONTIGUOUS bit from the tag's table)" }
+          _pageSize: { offset: 0x10 }
+          PageCount: { offset: 0x18, type: "long long unsigned int",
+            note: "Bounds the IOVA walk and supplies a fallback page count when pageArraySize is unavailable." }
+          pageArraySize: { offset: 0x20, type: "long long unsigned int", required: false, note: "When present, this field gives the number of entries in the page array." }
+          Size: { offset: 0x30, type: "long long unsigned int", note: "read as u64" }
+          ActualSize: { offset: 0x38 }
+          PteAdjust: { offset: 0x68, type: "unsigned int", note: "read as u32" }
+          _addressSpace: { offset: 0x70, type: "unsigned int" }
+          _pteKind: { offset: 0x80, type: "unsigned int" }
+          _pIommuMappings: { offset: 0x110, required: false, note: "absent: RM_NO_IOMMU_MAPPINGS, iova_state ''" }
+          pageArrayGranularity: { offset: 0x160, type: "unsigned int", required: false, note: "Page array granularity. The reader uses the generated RM_PAGE_SIZE when this field is unavailable." }
+          pHeap: { offset: 0xa0, type: "struct Heap *", note: "fbmap: the Heap that holds the PMA" }
+          DupCount: { offset: 0x90, type: "unsigned int", note: "Memory objects dup'd from this memdesc (mem.c memCopyConstruct)" }
+          _pParentDescriptor: { offset: 0xc8, note: "sub-memdesc -> parent: the allocation's identity is the chain's root" }
+          pGpu: { offset: 0x0, type: "struct OBJGPU *", note: "GPU associated with the object." }
+          _pteArray: { offset: 0x170, type: "long long unsigned int[1]",
+            note: "The reader checks the array bound before reading 8-byte entries." }
+      IOVAMAPPING:
+        size: 0x30
+        fields:
+          iovaspaceId: { offset: 0x0 }
+          refcount: { offset: 0x4, type: "unsigned int", required: false, note: "The Facts plugin reports this field when available." }
+          pPhysMemDesc: { offset: 0x8 }
+          pNext: { offset: 0x18 }
+          iovaArray: { offset: 0x28, type: "long long unsigned int[1]", note: "PageCount entries (io_vaspace.c)" }
+    enums:
+      NV_ADDRESS_SPACE:
+        expect_absent: true
+        note: "The profile builder reads address space codes from g_mem_desc_nvoc.h and writes them to rm_tables.json."
+    constants:
+      MEMDESC_FLAGS_PHYSICALLY_CONTIGUOUS: 0x400     # NVBIT64(10)
+      RM_PAGE_SIZE: 0x1000
+      ADDR_SYSMEM: 1
+      ADDR_FBMEM: 2
+      ADDR_VIRTUAL: 4
+
+  # Physical memory allocator
+  # The heap can contain an embedded PMA or a pointer to it. Per-region
+  # bitmap counts and frame size come from the matching driver tables.
+  pma:
+    types:
+      Heap:
+        size: 0x440
+        fields:
+          __nvoc_rtti: { offset: 0x0, type: "struct NVOC_RTTI *" }
+          base: { offset: 0x68, type: "long long unsigned int" }
+          total: { offset: 0x70, type: "long long unsigned int" }
+          free: { offset: 0x78, type: "long long unsigned int" }
+          reserved: { offset: 0x80, type: "long long unsigned int", required: false, note: "The Facts plugin reports this field when available." }
+          pmaObject: { offset: 0x130, type: "struct PMA", routes: [pPmaObject], note: "The alternate member pPmaObject points to a separately allocated PMA." }
+      PMA:
+        size: 0x2f0
+        fields:
+          regSize: { offset: 0x20, type: "unsigned int" }
+          pRegions: { offset: 0x28, type: "void *[32]" }
+          pRegDescriptors: { offset: 0x130, type: "struct PMA_REGION_DESCRIPTOR *[32]" }
+          pmaStats: { offset: 0x260, type: "struct PMA_STATS" }
+      PMA_REGION_DESCRIPTOR:
+        size: 0x18
+        fields:
+          base: { offset: 0x0, type: "long long unsigned int" }
+          limit: { offset: 0x8, type: "long long unsigned int" }
+          bProtected: { offset: 0x16, type: "unsigned char" }
+      PMA_REGMAP:
+        size: 0x60
+        fields:
+          totalFrames: { offset: 0x0, type: "long long unsigned int" }
+          mapLength: { offset: 0x8, type: "long long unsigned int" }
+          map: { offset: 0x10, type: "long long unsigned int *[7]" }
+      PMA_STATS:
+        fields:
+          numFreeFrames: { offset: 0x8, type: "long long unsigned int" }
+    constants:
+      PMA_GRANULARITY: 0x10000
+      PMA_BITS_PER_PAGE: 7
+      PMA_REGION_SIZE: 32
+      MAP_IDX_ALLOC_UNPIN: 0
+      MAP_IDX_ALLOC_PIN: 1
+
+  # Driver types checked for compatibility with the Volatility symbol table.
+  symbol_table_bindings:
+    types:
+      OBJSYS: { size: 0x280 }
+      GpuAccounting: { size: 0x1f248 }
+      NVOC_RTTI: {}
+      NVOC_CLASS_DEF: {}
+      NVOC_CLASS_INFO: {}
+      ListNode: {}
+      GPUACCT_PROC_ENTRY: { size: 0xa0, note: "Size of a GPU process accounting entry in the reference layout." }
+
+  # GPU memory management types. The page table formats come from the profile.
+  gmmu:
+    types:
+      OBJVASPACE: { required: false, size: 0x80 }
+      KernelChannel: { required: false, size: 0x558 }
+
+  # Driver channel identity and directly referenced instance descriptors.
+  channels:
+    types:
+      KernelChannel:
+        size: 0x558
+        fields:
+          ChID: { offset: 0x354, type: "unsigned int" }
+          ProcessID: { offset: 0x45c, type: "unsigned int" }
+          SubProcessID: { offset: 0x460, type: "unsigned int" }
+          hVASpace: { offset: 0x338, type: "unsigned int" }
+          subctxId: { offset: 0x48c, type: "unsigned int" }
+          runlistId: { offset: 0x350, type: "unsigned int" }
+          bGspOwned: { offset: 0x36c, type: "unsigned char", required: false, note: "Reported only when present." }
+          bUvmOwned: { offset: 0x36d, type: "unsigned char", required: false, note: "Reported only when present." }
+          pVAS: { offset: 0x340, type: "struct OBJVASPACE *" }
+          pFifoHalData: { offset: 0x370, type: "struct FIFO_INSTANCE_BLOCK *[8]" }
+      OBJVASPACE:
+        size: 0x80
+        fields:
+          vaspaceId: { offset: 0x64, type: "unsigned int" }
+          vasUniqueId: { offset: 0x78, type: "unsigned int", required: false, note: "The reader uses pVAS to identify the object when this field is unavailable." }
+          vasStart: { offset: 0x68, type: "long long unsigned int" }
+          vasLimit: { offset: 0x70, type: "long long unsigned int" }
+      FIFO_INSTANCE_BLOCK:
+        size: 0x18
+        fields:
+          pInstanceBlockDesc: { offset: 0x0, type: "struct MEMORY_DESCRIPTOR *" }
+          pRamfcDesc: { offset: 0x8, type: "struct MEMORY_DESCRIPTOR *" }
+
+  # GPU identity. Runtime symbol addresses come from the module in the image.
+  gpu_identity:
+    symbols:
+      g_pSys: { baseline: 0x43d0, type: "struct OBJSYS *" }
+      nv_linux_devices: { baseline: 0xa88, type: "struct nv_linux_state_t *", required: false,
+        note: "Profiles built from the driver core object can omit this Linux interface symbol." }
+    enums:
+      HAL_IMPLEMENTATION:
+        by_constant: HAL_IMPL_MAXIMUM
+        values: { HAL_IMPL_GA106: 46, HAL_IMPL_AD102: 50, HAL_IMPL_GH100: 55, HAL_IMPL_MAXIMUM: 77 }
+        note: "HAL_IMPL_MAXIMUM identifies this anonymous enumeration. OBJGPU.halImpl holds its index."
+    types:
+      OBJSYS:
+        size: 0x280
+        fields:
+          pGpuMgr: { offset: 0x1e0, type: "struct OBJGPUMGR *" }
+      OBJGPUMGR:
+        size: 0x3ef90
+        fields:
+          probedGpus: { offset: 0x48, type: "struct PROBEDGPU[32]" }
+          gpuAttachCount: { offset: 0x750, type: "unsigned int" }
+          gpuAttachMask: { offset: 0x754, type: "unsigned int" }
+          deviceCount: { offset: 0x760, type: "unsigned int" }
+          gpuHandleIDList: { offset: 0x3ed50, type: "struct GPU_HANDLE_ID[32]" }
+          numGpuHandles: { offset: 0x3ef50, type: "unsigned int" }
+      GPU_HANDLE_ID:
+        size: 0x10
+        fields:
+          pGpu: { offset: 0x0, type: "struct OBJGPU *" }
+          gpuInstance: { offset: 0x8, type: "unsigned int" }
+      PROBEDGPU:
+        size: 0x38
+        fields:
+          gpuId: { offset: 0x0, type: "unsigned int" }
+          gpuDomainBusDevice: { offset: 0x8, type: "long long unsigned int" }
+          bInitAttempted: { offset: 0x10, type: "unsigned char" }
+          bExcluded: { offset: 0x13, type: "unsigned char" }
+          bUuidValid: { offset: 0x14, type: "unsigned char" }
+          initStatus: { offset: 0x1c, type: "unsigned int" }
+      nv_linux_state_t:
+        size: 0x928
+        required: false        # Defined by the Linux interface.
+        fields:
+          nv_state: { offset: 0x0, type: "struct nv_state_t" }
+          next: { offset: 0x6d0, type: "struct nv_linux_state_s *" }
+      nv_state_t:
+        size: 0x328
+        fields:
+          priv: { offset: 0x0, type: "void *" }
+          pci_info.domain: { offset: 0x14, type: "unsigned int" }
+          pci_info.bus: { offset: 0x18, type: "unsigned char" }
+          pci_info.slot: { offset: 0x19, type: "unsigned char" }
+          pci_info.function: { offset: 0x1a, type: "unsigned char" }
+          pci_info.vendor_id: { offset: 0x1c, type: "short unsigned int" }
+          pci_info.device_id: { offset: 0x1e, type: "short unsigned int" }
+          subsystem_id: { offset: 0x20, type: "short unsigned int" }
+          subsystem_vendor: { offset: 0x22, type: "short unsigned int" }
+          gpu_id: { offset: 0x24, type: "unsigned int" }
+          iovaspace_id: { offset: 0x28, type: "unsigned int" }
+      nv_priv_t:
+        size: 0x260
+        fields:
+          pGpu: { offset: 0x0, type: "struct OBJGPU *" }
+      OBJGPU:
+        size: 0x41b8
+        fields:
+          __nvoc_base_RmHalspecOwner.chipHal.__nvoc_HalVarIdx: { offset: 0x48, type: "short unsigned int", routes: [__nvoc_base_GpuHalspecOwner.chipHal.__nvoc_HalVarIdx], note: "The HAL index can reside in either base class." }
+          halImpl: { offset: 0x388, type: "unsigned int" }
+          PDB_PROP_GPU_FW_WPR_OFFSET_SET_BY_ACR: { offset: 0x313, type: "unsigned char", required: false,
+            note: "Indicates whether firmware supplies the protected memory offsets." }
+          bIsSOC: { offset: 0x638, type: "unsigned char", required: false, note: "The Facts plugin reports this field when available." }
+          gpuInstance: { offset: 0x63c, type: "unsigned int" }
+          gpuId: { offset: 0x644, type: "unsigned int" }
+          boardId: { offset: 0x648, type: "unsigned int", required: false }
+          deviceInstance: { offset: 0x64c, type: "unsigned int", required: false }
+          subdeviceInstance: { offset: 0x650, type: "unsigned int", required: false }
+          gpuUuid.isInitialized: { offset: 0x65c, type: "unsigned char", required: false }
+          gpuUuid.uuid: { offset: 0x65d, type: "unsigned char[16]", required: false, note: "The Facts plugin may include a device identifier. Redact it before sharing output." }
+          gspRmInitialized: { offset: 0x679, type: "unsigned char", required: false, note: "Availability depends on the driver layout." }
+          idInfo.PCIDeviceID: { offset: 0x688, type: "unsigned int" }
+          idInfo.PCISubDeviceID: { offset: 0x690, type: "unsigned int" }
+          idInfo.PCIRevisionID: { offset: 0x694, type: "unsigned int" }
+          chipInfo: { offset: 0x69c, type: "struct _GPU_CHIP_INFO", required: false, note: "The Facts plugin reads the chip information structure." }
+          busInfo.iovaspaceId: { offset: 0x6f8, type: "unsigned int" }
+          busInfo.nvDomainBusDeviceFunc: { offset: 0x708, type: "long long unsigned int" }
+          chipId0: { offset: 0x778, type: "unsigned int" }
+          chipId1: { offset: 0x77c, type: "unsigned int" }
+          isGspClient: { offset: 0x799, type: "unsigned char" }
+          fbLength: { offset: 0x7a0, type: "long long unsigned int" }
+          bIsSimulation: { offset: 0x3b02, type: "unsigned char", required: false }
+          bIsPassthru: { offset: 0x3b06, type: "unsigned char", required: false }
+          bIsVirtualWithSriov: { offset: 0x3b07, type: "unsigned char" }
+          bIsMigRm: { offset: 0x3b08, type: "unsigned char", required: false, note: "Availability depends on the driver layout." }
+          children.named.pKernelMemorySystem: { offset: 0x1808, type: "struct KernelMemorySystem *", routes: [pKernelMemorySystem], required: false, note: "The memory system provides the static configuration when available." }
+          children.named.pMemoryManager: { offset: 0x1810, type: "struct MemoryManager *", routes: [pMemoryManager], note: "The pointer may be a direct member or part of the named child union." }
+          children.named.pKernelGsp: { offset: 0x1840, type: "struct KernelGsp *", routes: [pKernelGsp], note: "The pointer may be a direct member or part of the named child union." }
+          children.named.pKernelGmmu: { offset: 0x1830, type: "struct KernelGmmu *", routes: [pKernelGmmu], note: "The pointer may be a direct member or part of the named child union." }
+      MemoryManager:
+        size: 0xb58
+        fields:
+          bFbRegionsSupported: { offset: 0x279, type: "unsigned char", required: false, note: "The Facts plugin reports this field when available." }
+          sysmemPageSize: { offset: 0x2c0, type: "long long unsigned int", required: false, note: "Availability depends on the driver layout." }
+          pHeap: { offset: 0x2c8, type: "struct Heap *" }
+          heapStartOffset: { offset: 0x2d8, type: "long long unsigned int" }
+          rsvdMemorySize: { offset: 0x2e8, type: "long long unsigned int", required: false }
+          Ram.fbUsableMemSize: { offset: 0x670, type: "long long unsigned int", required: false }
+          Ram.fbTotalMemSizeMb: { offset: 0x678, type: "long long unsigned int" }
+          Ram.fbAddrSpaceSizeMb: { offset: 0x680, type: "long long unsigned int" }
+          Ram.mapRamSizeMb: { offset: 0x688, type: "long long unsigned int", required: false }
+          Ram.fbOverrideSizeMb: { offset: 0x690, type: "long long unsigned int", required: false }
+          Ram.reservedMemSize: { offset: 0x698, type: "long long unsigned int", note: "Size of the reserved memory region." }
+          Ram.numFBRegions: { offset: 0x6a0, type: "unsigned int" }
+          Ram.fbRegion: { offset: 0x6a8, type: "struct FB_REGION_DESCRIPTOR[16]" }
+          Ram.maxFBPSize: { offset: 0x930, type: "long long unsigned int", required: false }
+          Ram.minFBPSize: { offset: 0x938, type: "long long unsigned int", required: false }
+          Ram.ReservedConsoleDispMemSize: { offset: 0x980, type: "long long unsigned int", required: false }
+          bReservedMemAtBottom: { offset: 0xb3c, type: "unsigned char", required: false, note: "Availability depends on the driver layout." }
+      # Reserved and hardware-protected regions have distinct flags.
+      FB_REGION_DESCRIPTOR:
+        size: 0x28
+        fields:
+          base: { offset: 0x0, type: "long long unsigned int" }
+          limit: { offset: 0x8, type: "long long unsigned int" }
+          rsvdSize: { offset: 0x10, type: "long long unsigned int" }
+          bRsvdRegion: { offset: 0x18, type: "unsigned char" }
+          performance: { offset: 0x1c, type: "unsigned int" }
+          bProtected: { offset: 0x22, type: "unsigned char" }
+          bInternalHeap: { offset: 0x23, type: "unsigned char" }
+      KernelGsp:
+        size: 0x1b428            # gspStaticInfo: what GSP reported at boot (GspStaticConfigInfo_t)
+        fields:
+          gspStaticInfo.fb_length: { offset: 0x1b268, type: "long long unsigned int" }
+          gspStaticInfo.fwWprLayoutOffset.nonWprHeapOffset: { offset: 0x1b408, type: "long long unsigned int", required: false,
+            note: "Start of the firmware reservation." }
+          gspStaticInfo.fwWprLayoutOffset.frtsOffset: { offset: 0x1b410, type: "long long unsigned int", required: false,
+            note: "Firmware FRTS offset." }
+          gspStaticInfo.gpuNameString: { offset: 0x1b28c, type: "unsigned char[64]" }
+          gspStaticInfo.gpuShortNameString: { offset: 0x1b2cc, type: "unsigned char[64]" }
+          pWprMeta: { offset: 0x980, type: "struct GspFwWprMeta *", required: false,
+            note: "Pointer to the firmware memory layout metadata when available." }
+      KernelGmmu:
+        size: 0x66c0
+        fields:
+          defaultBigPageSize: { offset: 0x428, type: "long long unsigned int" }
+          pFmtFamilies: { offset: 0x438, type: "struct GMMU_FMT_FAMILY *[3]" }
+          overrideBigPageSize: { offset: 0x470, type: "long long unsigned int", required: false, note: "The Facts plugin reports this field when available." }
+          bEnablePerVaspaceBigPage: { offset: 0x478, type: "unsigned char", required: false }
+          bPageSize512mbSupported: { offset: 0x66b9, type: "unsigned char", required: false }
+          bPageSize256gbSupported: { offset: 0x66ba, type: "unsigned char", required: false, note: "Availability depends on the driver layout." }
+      GMMU_FMT_FAMILY:
+        size: 0x530
+        fields:
+          pFmts: { offset: 0x520, type: "struct GMMU_FMT *[2]" }
+      GMMU_FMT:
+        size: 0x30
+        fields:
+          version: { offset: 0x0, type: "unsigned int" }
+          pRoot: { offset: 0x8, type: "struct MMU_FMT_LEVEL *" }
+          bSparseHwSupport: { offset: 0x28, type: "unsigned char", required: false, note: "The Facts plugin reports this field when available." }
+      MMU_FMT_LEVEL:
+        size: 0x18
+        fields:
+          virtAddrBitLo: { offset: 0x0, type: "unsigned char" }
+          virtAddrBitHi: { offset: 0x1, type: "unsigned char" }
+          entrySize: { offset: 0x2, type: "unsigned char" }
+          bPageTable: { offset: 0x3, type: "unsigned char" }
+          numSubLevels: { offset: 0x4, type: "unsigned char" }
+          pageLevelIdTag: { offset: 0x8, type: "unsigned int", required: false, note: "The Facts plugin reports this field when available." }
+          subLevels: { offset: 0x10, type: "struct MMU_FMT_LEVEL *" }
+      # Firmware memory layout metadata from gsp_fw_wpr_meta.h.
+      GspFwWprMeta:
+        size: 0x100
+        required: false
+        fields:
+          magic: { offset: 0x0, type: "long long unsigned int", required: false }
+          revision: { offset: 0x8, type: "long long unsigned int", required: false }
+          gspFwRsvdStart: { offset: 0x58, type: "long long unsigned int", required: false }
+          nonWprHeapOffset: { offset: 0x60, type: "long long unsigned int", required: false }
+          gspFwWprStart: { offset: 0x70, type: "long long unsigned int", required: false }
+          frtsOffset: { offset: 0x98, type: "long long unsigned int", required: false }
+          gspFwWprEnd: { offset: 0xa8, type: "long long unsigned int", required: false }
+          fbSize: { offset: 0xb0, type: "long long unsigned int", required: false }
+          vgaWorkspaceOffset: { offset: 0xb8, type: "long long unsigned int", required: false }
+      KernelMemorySystem:
+        size: 0x4e8
+        required: false
+        fields:
+          pStaticConfig: { offset: 0x278, type: "struct NV2080_CTRL_INTERNAL_MEMSYS_GET_STATIC_CONFIG_PARAMS *", required: false, note: "The Facts plugin reads the static memory configuration." }
+    constants:
+      # The profile supplies the expected metadata signature and revision.
+      GSP_FW_WPR_META_MAGIC: { value: 0xdc3aae21371a60b3, required: false }
+      GSP_FW_WPR_META_REVISION: { value: 1, required: false }
+
+  # Linux kernel layouts are checked only when --kernel-isf is supplied.
+  linux_kernel:
+    target: kernel
+    symbols:
+      init_task: {}
+      init_pid_ns: { required: false, note: "Identifies the initial PID namespace when available." }
+      dmar_drhd_units: {}
+      vmemmap_base: { note: "SPARSEMEM_VMEMMAP + dynamic layout: struct page -> PFN for the page-cache route" }
+      page_offset_base: { required: false, note: "The reader reports SCAN_DIRECT_MAP_UNKNOWN when it cannot identify the kernel direct map base." }
+      vmcoreinfo_data: { required: false, note: "The reader needs a valid VMCOREINFO record to verify the paging mode." }
+      vmcoreinfo_size: { required: false, note: "VMCOREINFO used bytes, read at its ISF width and bounded by its one-page allocation (Linux kernel/vmcore_info.c)" }
+      # Optional kernel values for the Facts and Info plugins.
+      init_uts_ns: { required: false, note: "uname: release, version, machine, nodename" }
+      tk_core: { required: false, note: "Timekeeper fields for the kernel timestamp." }
+      sysctl_bootid: { required: false, note: "Boot identifier reported by the kernel. Redact this value before sharing output." }
+      intel_iommu_sm: { required: false, note: "scalable mode in use" }
+    types:
+      task_struct: { fields: { pid: {}, tgid: {}, comm: {}, tasks: {}, mm: {}, pid_links: { required: false } } }
+      pid: { required: false, fields: {} }
+      pointer: { required: false, fields: {} }
+      list_head: { fields: { next: {}, prev: {} } }
+      dmar_drhd_unit: { fields: { list: {}, iommu: {}, reg_base_addr: {}, segment: { required: false } } }
+      intel_iommu: { fields: { ecap: {}, root_entry: {}, name: {}, seq_id: {} } }
+      mm_struct: { fields: { pgd: {}, task_size: { required: false }, mm_mt: { note: "Some kernels expose an mmap list instead of a maple tree." } } }
+      maple_tree: { fields: { ma_root: {}, ma_flags: {} } }
+      maple_node: { fields: { parent: {}, mr64.slot: {}, ma64.slot: {}, alloc.slot: {} } }
+      vm_area_struct: { fields: { vm_start: {}, vm_end: {}, vm_flags: {}, vm_file: {}, vm_pgoff: {} } }
+      file: { fields: { f_inode: {}, f_mapping: { required: false, note: "with address_space.host: the inode, where a file has no f_inode" } } }
+      inode: { fields: { i_size: {}, i_mapping: {} } }
+      address_space: { fields: { i_pages: {}, nrpages: {}, host: { required: false } } }
+      # the nvidia module record used by info and facts (adapters.module_record)
+      module:
+        required: false
+        fields:
+          version: { required: false }
+          srcversion: { required: false }
+          taints: { required: false }
+          mem: { required: false, note: "6.4+: module.mem[MOD_*] (struct module_memory)" }
+          core_layout: { required: false, note: "4.5-6.3, with init_layout (struct module_layout base, size)" }
+          init_layout: { required: false }
+          module_core: { required: false, note: "before 4.5, with core_size, module_init, init_size" }
+          core_size: { required: false }
+          module_init: { required: false }
+          init_size: { required: false }
+      module_memory: { required: false, fields: { base: {}, size: {} } }
+      module_sect_attr: { required: false, fields: { address: {} } }
+      uts_namespace: { required: false, fields: { name: {} } }
+      new_utsname: { required: false, fields: { release: {}, version: {}, machine: {}, nodename: {} } }
+      timekeeper: { required: false, fields: { xtime_sec: {}, ktime_sec: {} } }
+      xarray: { fields: { xa_head: {} } }
+      xa_node: { fields: { shift: {}, slots: {} } }
+      page: { size: 0x40, note: "PFN = (page - vmemmap_base) / sizeof(struct page)", fields: { mapping: {}, index: {} } }

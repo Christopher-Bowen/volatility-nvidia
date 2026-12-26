@@ -1,0 +1,12 @@
+# Keep the offline guides and all their local link targets in the source archive.
+include CITATION.cff CHANGELOG.md SECURITY.md contract/README.md
+recursive-include docs *.md
+include docs/images/ram-vram-forensics.svg
+include examples/map_memory.py examples/synthetic/README.md
+include examples/synthetic/valid.json examples/synthetic/invalid.json
+include tools/check_layers.py
+recursive-include tools/profile *.py *.sh *.md
+recursive-include tools/gmmu_fmt *.py *.md
+include tools/isf_build/repair_isf.py tools/rm_tables/gen_rm_tables.py
+include tools/channels/REBUILD.md tools/channels/prepare_references.py tools/channels/hardware_references.json
+include tools/channels/gen_hardware.py

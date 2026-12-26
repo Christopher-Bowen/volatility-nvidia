@@ -1,0 +1,5438 @@
+{
+ "driver_commit": "23e9e7621487fe632040a370249f690a456967dd",
+ "layouts": {
+  "GA106": {
+   "driver_header": "src/common/inc/swref/published/volta/gv100/dev_ram.h",
+   "driver_header_sha256": "f5d107d21588b367abac18214de1fb92b207a69c433e6cc87ddb8786028c77b1",
+   "driver_sources": {
+    "src/common/inc/swref/published/volta/gv100/dev_ram.h": "f5d107d21588b367abac18214de1fb92b207a69c433e6cc87ddb8786028c77b1",
+    "src/common/sdk/nvidia/inc/class/clc56f.h": "8b7a6d6d5d5e3538f2f3e3b975d00c4aa94bd2480008c49aefcfc2566e3f658e",
+    "src/nvidia/generated/g_kern_gmmu_nvoc.c": "e941f765507d5827a903a04072942ecf0dd2cd34932cba658eb2b306332d38e1",
+    "src/nvidia/generated/g_kern_gmmu_nvoc.h": "01d321fb2a9017c71e2f8f3dcc9b20c9d863b533bcc2cf1a430972a8f917a4fa",
+    "src/nvidia/src/kernel/gpu/mmu/arch/volta/kern_gmmu_gv100.c": "9bb273ccb97365c9a549b80161721cf8d27c428f0cf344ef6b0a13bacf734ae0"
+   },
+   "fields": {
+    "NV_PPBDMA_DATA0_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA0_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA0__SIZE_1": 32,
+    "NV_PPBDMA_DATA1_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA1_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA1__SIZE_1": 32,
+    "NV_PPBDMA_DATA2_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA2_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA2__SIZE_1": 32,
+    "NV_PPBDMA_DATA3_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA3_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA3__SIZE_1": 32,
+    "NV_PPBDMA_GET_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_GET_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GET_HI__SIZE_1": 32,
+    "NV_PPBDMA_GET_OFFSET": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_GET_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GET__SIZE_1": 32,
+    "NV_PPBDMA_GP_BASE_HI_LIMIT2": [
+     20,
+     16
+    ],
+    "NV_PPBDMA_GP_BASE_HI_LIMIT2_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_GP_BASE_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI_RSVDA": [
+     15,
+     8
+    ],
+    "NV_PPBDMA_GP_BASE_HI_RSVDA_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI_RSVDB": [
+     31,
+     21
+    ],
+    "NV_PPBDMA_GP_BASE_HI_RSVDB_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI__SIZE_1": 32,
+    "NV_PPBDMA_GP_BASE_OFFSET": [
+     31,
+     3
+    ],
+    "NV_PPBDMA_GP_BASE_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_RSVD": [
+     2,
+     0
+    ],
+    "NV_PPBDMA_GP_BASE_RSVD_ZERO": 0,
+    "NV_PPBDMA_GP_BASE__SIZE_1": 32,
+    "NV_PPBDMA_GP_ENTRY__SIZE": 8,
+    "NV_PPBDMA_METHOD0_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD0_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD0_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD0_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD0_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD0_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD0_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD0_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD0_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD0_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD0__SIZE_1": 32,
+    "NV_PPBDMA_METHOD1_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD1_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD1_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD1_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD1_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD1_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD1_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD1_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD1_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD1_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD1__SIZE_1": 32,
+    "NV_PPBDMA_METHOD2_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD2_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD2_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD2_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD2_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD2_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD2_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD2_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD2_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD2_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD2__SIZE_1": 32,
+    "NV_PPBDMA_METHOD3_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD3_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD3_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD3_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD3_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD3_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD3_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD3_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD3_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD3_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD3__SIZE_1": 32,
+    "NV_PPBDMA_METHOD_FIFO_SIZE": 4,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL0": [
+     18,
+     18
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL0_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL0_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL1": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL1_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL1_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL2": [
+     26,
+     26
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL2_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL2_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL3": [
+     30,
+     30
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL3_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL3_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL0": [
+     16,
+     16
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL0_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL0_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL1": [
+     20,
+     20
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL1_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL1_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL2": [
+     24,
+     24
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL2_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL2_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL3": [
+     28,
+     28
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL3_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL3_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL0": [
+     19,
+     19
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL0_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL0_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL1": [
+     23,
+     23
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL1_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL1_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL2": [
+     27,
+     27
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL2_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL2_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL3": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL3_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL3_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL0": [
+     17,
+     17
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL0_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL0_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL1": [
+     21,
+     21
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL1_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL1_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL2": [
+     25,
+     25
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL2_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL2_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL3": [
+     29,
+     29
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL3_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL3_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_VALUE": [
+     12,
+     0
+    ],
+    "NV_PPBDMA_PB_COUNT_VALUE_ZERO": 0,
+    "NV_PPBDMA_PB_COUNT__SIZE_1": 32,
+    "NV_PPBDMA_PB_FETCH_ADDR": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_PB_FETCH_ADDR_ZERO": 0,
+    "NV_PPBDMA_PB_FETCH_CONDITIONAL": [
+     0,
+     0
+    ],
+    "NV_PPBDMA_PB_FETCH_CONDITIONAL_FALSE": 0,
+    "NV_PPBDMA_PB_FETCH_CONDITIONAL_TRUE": 1,
+    "NV_PPBDMA_PB_FETCH_HI_ADDR": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_ADDR_ZERO": 0,
+    "NV_PPBDMA_PB_FETCH_HI_LENGTH": [
+     31,
+     11
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_LENGTH_ZERO": 0,
+    "NV_PPBDMA_PB_FETCH_HI_LEVEL": [
+     9,
+     9
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_LEVEL_MAIN": 0,
+    "NV_PPBDMA_PB_FETCH_HI_LEVEL_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_FETCH_HI_SYNC": [
+     10,
+     10
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_SYNC_PROCEED": 0,
+    "NV_PPBDMA_PB_FETCH_HI_SYNC_WAIT": 1,
+    "NV_PPBDMA_PB_FETCH_HI__SIZE_1": 32,
+    "NV_PPBDMA_PB_FETCH__SIZE_1": 32,
+    "NV_PPBDMA_PB_HEADER_CONDITIONAL": [
+     23,
+     23
+    ],
+    "NV_PPBDMA_PB_HEADER_CONDITIONAL_FALSE": 0,
+    "NV_PPBDMA_PB_HEADER_CONDITIONAL_TRUE": 1,
+    "NV_PPBDMA_PB_HEADER_FINAL": [
+     24,
+     24
+    ],
+    "NV_PPBDMA_PB_HEADER_FINAL_FALSE": 0,
+    "NV_PPBDMA_PB_HEADER_FINAL_TRUE": 1,
+    "NV_PPBDMA_PB_HEADER_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_PB_HEADER_FIRST_FALSE": 0,
+    "NV_PPBDMA_PB_HEADER_FIRST_TRUE": 1,
+    "NV_PPBDMA_PB_HEADER_LEVEL": [
+     20,
+     20
+    ],
+    "NV_PPBDMA_PB_HEADER_LEVEL_MAIN": 0,
+    "NV_PPBDMA_PB_HEADER_LEVEL_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_HEADER_METHOD": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_PB_HEADER_METHOD_OR_SDMASK": [
+     15,
+     2
+    ],
+    "NV_PPBDMA_PB_HEADER_METHOD_ZERO": 0,
+    "NV_PPBDMA_PB_HEADER_SDMASK": [
+     15,
+     4
+    ],
+    "NV_PPBDMA_PB_HEADER_SUBCHANNEL": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_PB_HEADER_SUBCHANNEL_ZERO": 0,
+    "NV_PPBDMA_PB_HEADER_TYPE": [
+     31,
+     29
+    ],
+    "NV_PPBDMA_PB_HEADER_TYPE_END_SEG": 7,
+    "NV_PPBDMA_PB_HEADER_TYPE_IMMD": 4,
+    "NV_PPBDMA_PB_HEADER_TYPE_INC": 1,
+    "NV_PPBDMA_PB_HEADER_TYPE_INC_ONCE": 5,
+    "NV_PPBDMA_PB_HEADER_TYPE_NON_INC": 3,
+    "NV_PPBDMA_PB_HEADER_TYPE_SSDM": 0,
+    "NV_PPBDMA_PB_HEADER_TYPE_STORE_SDM": 2,
+    "NV_PPBDMA_PB_HEADER_TYPE_USE_SDM": 6,
+    "NV_PPBDMA_PB_HEADER__SIZE_1": 32,
+    "NV_PPBDMA_PUT_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_PUT_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_PUT_HI__SIZE_1": 32,
+    "NV_PPBDMA_PUT_OFFSET": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_PUT_OFFSET_ZERO": 0,
+    "NV_PPBDMA_PUT_RSVD": [
+     1,
+     0
+    ],
+    "NV_PPBDMA_PUT_RSVD_ZERO": 0,
+    "NV_PPBDMA_PUT__SIZE_1": 32,
+    "NV_PPBDMA_SIGNATURE_HW": [
+     15,
+     0
+    ],
+    "NV_PPBDMA_SIGNATURE_HW_HOST_CLASS_ID": 50543,
+    "NV_PPBDMA_SIGNATURE_HW_VALID": 64206,
+    "NV_PPBDMA_SUBDEVICE_CHANNEL_DMA": [
+     29,
+     29
+    ],
+    "NV_PPBDMA_SUBDEVICE_CHANNEL_DMA_DISABLE": 0,
+    "NV_PPBDMA_SUBDEVICE_CHANNEL_DMA_ENABLE": 1,
+    "NV_PPBDMA_SUBDEVICE_ID": [
+     11,
+     0
+    ],
+    "NV_PPBDMA_SUBDEVICE_ID_ENABLE": 4095,
+    "NV_PPBDMA_SUBDEVICE_STATUS": [
+     28,
+     28
+    ],
+    "NV_PPBDMA_SUBDEVICE_STATUS_ACTIVE": 1,
+    "NV_PPBDMA_SUBDEVICE_STATUS_INACTIVE": 0,
+    "NV_PPBDMA_SUBDEVICE_STORED_MASK": [
+     27,
+     16
+    ],
+    "NV_PPBDMA_SUBDEVICE_STORED_MASK_ENABLE": 4095,
+    "NV_PPBDMA_SUBDEVICE__SIZE_1": 32,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_VALID_FALSE": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_VALID_TRUE": 1,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI__SIZE_1": 32,
+    "NV_PPBDMA_TOP_LEVEL_GET_OFFSET": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_OFFSET_ZERO": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET_RSVD": [
+     1,
+     0
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_RSVD_ZERO": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET__SIZE_1": 32,
+    "NV_RAMFC_DATA0": [
+     1599,
+     1568
+    ],
+    "NV_RAMFC_DATA1": [
+     1663,
+     1632
+    ],
+    "NV_RAMFC_DATA2": [
+     1727,
+     1696
+    ],
+    "NV_RAMFC_DATA3": [
+     1791,
+     1760
+    ],
+    "NV_RAMFC_DATA__SIZE_1": 4,
+    "NV_RAMFC_GP_BASE": [
+     607,
+     576
+    ],
+    "NV_RAMFC_GP_BASE_HI": [
+     639,
+     608
+    ],
+    "NV_RAMFC_GP_CRC": [
+     959,
+     928
+    ],
+    "NV_RAMFC_GP_FETCH": [
+     671,
+     640
+    ],
+    "NV_RAMFC_GP_GET": [
+     191,
+     160
+    ],
+    "NV_RAMFC_GP_PUT": [
+     31,
+     0
+    ],
+    "NV_RAMFC_METHOD0": [
+     1567,
+     1536
+    ],
+    "NV_RAMFC_METHOD1": [
+     1631,
+     1600
+    ],
+    "NV_RAMFC_METHOD2": [
+     1695,
+     1664
+    ],
+    "NV_RAMFC_METHOD3": [
+     1759,
+     1728
+    ],
+    "NV_RAMFC_METHOD__SIZE_1": 4,
+    "NV_RAMFC_PB_COUNT": [
+     1119,
+     1088
+    ],
+    "NV_RAMFC_PB_CRC": [
+     1247,
+     1216
+    ],
+    "NV_RAMFC_PB_FETCH": [
+     703,
+     672
+    ],
+    "NV_RAMFC_PB_FETCH_HI": [
+     735,
+     704
+    ],
+    "NV_RAMFC_PB_GET": [
+     223,
+     192
+    ],
+    "NV_RAMFC_PB_GET_HI": [
+     255,
+     224
+    ],
+    "NV_RAMFC_PB_HEADER": [
+     1087,
+     1056
+    ],
+    "NV_RAMFC_PB_PUT": [
+     767,
+     736
+    ],
+    "NV_RAMFC_PB_PUT_HI": [
+     799,
+     768
+    ],
+    "NV_RAMFC_PB_TOP_LEVEL_GET": [
+     287,
+     256
+    ],
+    "NV_RAMFC_PB_TOP_LEVEL_GET_HI": [
+     319,
+     288
+    ],
+    "NV_RAMFC_SIGNATURE": [
+     159,
+     128
+    ],
+    "NV_RAMFC_SUBDEVICE": [
+     1215,
+     1184
+    ],
+    "NV_RAMIN_BASE_SHIFT": 12,
+    "NV_RAMIN_ENABLE_ATS": [
+     4351,
+     4351
+    ],
+    "NV_RAMIN_ENABLE_ATS_FALSE": 0,
+    "NV_RAMIN_ENABLE_ATS_TRUE": 1,
+    "NV_RAMIN_SC_BIG_PAGE_SIZE_64KB": 1,
+    "NV_RAMIN_SC_BIG_PAGE_SIZE__SIZE_1": 64,
+    "NV_RAMIN_SC_ENABLE_ATS__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_GCC_DISABLED": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_GCC_ENABLED": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_GCC__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_TEX_DISABLED": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_TEX_ENABLED": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_TEX__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_HI__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_LO__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_INVALID": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_SYS_MEM_COHERENT": 2,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_SYS_MEM_NONCOHERENT": 3,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_VID_MEM": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_VOL_FALSE": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_VOL_TRUE": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_VOL__SIZE_1": 64,
+    "NV_RAMIN_SC_PASID__SIZE_1": 64,
+    "NV_RAMIN_SC_PDB_VALID_FALSE": 0,
+    "NV_RAMIN_SC_PDB_VALID_TRUE": 1,
+    "NV_RAMIN_SC_PDB_VALID__SIZE_1": 64,
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT_FALSE": 0,
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT_TRUE": 1,
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT__SIZE_1": 64,
+    "NV_RAMUSERD_CHAN_SIZE": 512,
+    "NV_RAMUSERD_GP_GET": [
+     1119,
+     1088
+    ],
+    "NV_RAMUSERD_GP_PUT": [
+     1151,
+     1120
+    ]
+   },
+   "indexed": {
+    "NV_RAMIN_SC_BIG_PAGE_SIZE": [
+     [
+      5387,
+      5387
+     ],
+     [
+      5515,
+      5515
+     ],
+     [
+      5643,
+      5643
+     ],
+     [
+      5771,
+      5771
+     ],
+     [
+      5899,
+      5899
+     ],
+     [
+      6027,
+      6027
+     ],
+     [
+      6155,
+      6155
+     ],
+     [
+      6283,
+      6283
+     ],
+     [
+      6411,
+      6411
+     ],
+     [
+      6539,
+      6539
+     ],
+     [
+      6667,
+      6667
+     ],
+     [
+      6795,
+      6795
+     ],
+     [
+      6923,
+      6923
+     ],
+     [
+      7051,
+      7051
+     ],
+     [
+      7179,
+      7179
+     ],
+     [
+      7307,
+      7307
+     ],
+     [
+      7435,
+      7435
+     ],
+     [
+      7563,
+      7563
+     ],
+     [
+      7691,
+      7691
+     ],
+     [
+      7819,
+      7819
+     ],
+     [
+      7947,
+      7947
+     ],
+     [
+      8075,
+      8075
+     ],
+     [
+      8203,
+      8203
+     ],
+     [
+      8331,
+      8331
+     ],
+     [
+      8459,
+      8459
+     ],
+     [
+      8587,
+      8587
+     ],
+     [
+      8715,
+      8715
+     ],
+     [
+      8843,
+      8843
+     ],
+     [
+      8971,
+      8971
+     ],
+     [
+      9099,
+      9099
+     ],
+     [
+      9227,
+      9227
+     ],
+     [
+      9355,
+      9355
+     ],
+     [
+      9483,
+      9483
+     ],
+     [
+      9611,
+      9611
+     ],
+     [
+      9739,
+      9739
+     ],
+     [
+      9867,
+      9867
+     ],
+     [
+      9995,
+      9995
+     ],
+     [
+      10123,
+      10123
+     ],
+     [
+      10251,
+      10251
+     ],
+     [
+      10379,
+      10379
+     ],
+     [
+      10507,
+      10507
+     ],
+     [
+      10635,
+      10635
+     ],
+     [
+      10763,
+      10763
+     ],
+     [
+      10891,
+      10891
+     ],
+     [
+      11019,
+      11019
+     ],
+     [
+      11147,
+      11147
+     ],
+     [
+      11275,
+      11275
+     ],
+     [
+      11403,
+      11403
+     ],
+     [
+      11531,
+      11531
+     ],
+     [
+      11659,
+      11659
+     ],
+     [
+      11787,
+      11787
+     ],
+     [
+      11915,
+      11915
+     ],
+     [
+      12043,
+      12043
+     ],
+     [
+      12171,
+      12171
+     ],
+     [
+      12299,
+      12299
+     ],
+     [
+      12427,
+      12427
+     ],
+     [
+      12555,
+      12555
+     ],
+     [
+      12683,
+      12683
+     ],
+     [
+      12811,
+      12811
+     ],
+     [
+      12939,
+      12939
+     ],
+     [
+      13067,
+      13067
+     ],
+     [
+      13195,
+      13195
+     ],
+     [
+      13323,
+      13323
+     ],
+     [
+      13451,
+      13451
+     ]
+    ],
+    "NV_RAMIN_SC_ENABLE_ATS": [
+     [
+      5471,
+      5471
+     ],
+     [
+      5599,
+      5599
+     ],
+     [
+      5727,
+      5727
+     ],
+     [
+      5855,
+      5855
+     ],
+     [
+      5983,
+      5983
+     ],
+     [
+      6111,
+      6111
+     ],
+     [
+      6239,
+      6239
+     ],
+     [
+      6367,
+      6367
+     ],
+     [
+      6495,
+      6495
+     ],
+     [
+      6623,
+      6623
+     ],
+     [
+      6751,
+      6751
+     ],
+     [
+      6879,
+      6879
+     ],
+     [
+      7007,
+      7007
+     ],
+     [
+      7135,
+      7135
+     ],
+     [
+      7263,
+      7263
+     ],
+     [
+      7391,
+      7391
+     ],
+     [
+      7519,
+      7519
+     ],
+     [
+      7647,
+      7647
+     ],
+     [
+      7775,
+      7775
+     ],
+     [
+      7903,
+      7903
+     ],
+     [
+      8031,
+      8031
+     ],
+     [
+      8159,
+      8159
+     ],
+     [
+      8287,
+      8287
+     ],
+     [
+      8415,
+      8415
+     ],
+     [
+      8543,
+      8543
+     ],
+     [
+      8671,
+      8671
+     ],
+     [
+      8799,
+      8799
+     ],
+     [
+      8927,
+      8927
+     ],
+     [
+      9055,
+      9055
+     ],
+     [
+      9183,
+      9183
+     ],
+     [
+      9311,
+      9311
+     ],
+     [
+      9439,
+      9439
+     ],
+     [
+      9567,
+      9567
+     ],
+     [
+      9695,
+      9695
+     ],
+     [
+      9823,
+      9823
+     ],
+     [
+      9951,
+      9951
+     ],
+     [
+      10079,
+      10079
+     ],
+     [
+      10207,
+      10207
+     ],
+     [
+      10335,
+      10335
+     ],
+     [
+      10463,
+      10463
+     ],
+     [
+      10591,
+      10591
+     ],
+     [
+      10719,
+      10719
+     ],
+     [
+      10847,
+      10847
+     ],
+     [
+      10975,
+      10975
+     ],
+     [
+      11103,
+      11103
+     ],
+     [
+      11231,
+      11231
+     ],
+     [
+      11359,
+      11359
+     ],
+     [
+      11487,
+      11487
+     ],
+     [
+      11615,
+      11615
+     ],
+     [
+      11743,
+      11743
+     ],
+     [
+      11871,
+      11871
+     ],
+     [
+      11999,
+      11999
+     ],
+     [
+      12127,
+      12127
+     ],
+     [
+      12255,
+      12255
+     ],
+     [
+      12383,
+      12383
+     ],
+     [
+      12511,
+      12511
+     ],
+     [
+      12639,
+      12639
+     ],
+     [
+      12767,
+      12767
+     ],
+     [
+      12895,
+      12895
+     ],
+     [
+      13023,
+      13023
+     ],
+     [
+      13151,
+      13151
+     ],
+     [
+      13279,
+      13279
+     ],
+     [
+      13407,
+      13407
+     ],
+     [
+      13535,
+      13535
+     ]
+    ],
+    "NV_RAMIN_SC_PAGE_DIR_BASE_HI": [
+     [
+      5439,
+      5408
+     ],
+     [
+      5567,
+      5536
+     ],
+     [
+      5695,
+      5664
+     ],
+     [
+      5823,
+      5792
+     ],
+     [
+      5951,
+      5920
+     ],
+     [
+      6079,
+      6048
+     ],
+     [
+      6207,
+      6176
+     ],
+     [
+      6335,
+      6304
+     ],
+     [
+      6463,
+      6432
+     ],
+     [
+      6591,
+      6560
+     ],
+     [
+      6719,
+      6688
+     ],
+     [
+      6847,
+      6816
+     ],
+     [
+      6975,
+      6944
+     ],
+     [
+      7103,
+      7072
+     ],
+     [
+      7231,
+      7200
+     ],
+     [
+      7359,
+      7328
+     ],
+     [
+      7487,
+      7456
+     ],
+     [
+      7615,
+      7584
+     ],
+     [
+      7743,
+      7712
+     ],
+     [
+      7871,
+      7840
+     ],
+     [
+      7999,
+      7968
+     ],
+     [
+      8127,
+      8096
+     ],
+     [
+      8255,
+      8224
+     ],
+     [
+      8383,
+      8352
+     ],
+     [
+      8511,
+      8480
+     ],
+     [
+      8639,
+      8608
+     ],
+     [
+      8767,
+      8736
+     ],
+     [
+      8895,
+      8864
+     ],
+     [
+      9023,
+      8992
+     ],
+     [
+      9151,
+      9120
+     ],
+     [
+      9279,
+      9248
+     ],
+     [
+      9407,
+      9376
+     ],
+     [
+      9535,
+      9504
+     ],
+     [
+      9663,
+      9632
+     ],
+     [
+      9791,
+      9760
+     ],
+     [
+      9919,
+      9888
+     ],
+     [
+      10047,
+      10016
+     ],
+     [
+      10175,
+      10144
+     ],
+     [
+      10303,
+      10272
+     ],
+     [
+      10431,
+      10400
+     ],
+     [
+      10559,
+      10528
+     ],
+     [
+      10687,
+      10656
+     ],
+     [
+      10815,
+      10784
+     ],
+     [
+      10943,
+      10912
+     ],
+     [
+      11071,
+      11040
+     ],
+     [
+      11199,
+      11168
+     ],
+     [
+      11327,
+      11296
+     ],
+     [
+      11455,
+      11424
+     ],
+     [
+      11583,
+      11552
+     ],
+     [
+      11711,
+      11680
+     ],
+     [
+      11839,
+      11808
+     ],
+     [
+      11967,
+      11936
+     ],
+     [
+      12095,
+      12064
+     ],
+     [
+      12223,
+      12192
+     ],
+     [
+      12351,
+      12320
+     ],
+     [
+      12479,
+      12448
+     ],
+     [
+      12607,
+      12576
+     ],
+     [
+      12735,
+      12704
+     ],
+     [
+      12863,
+      12832
+     ],
+     [
+      12991,
+      12960
+     ],
+     [
+      13119,
+      13088
+     ],
+     [
+      13247,
+      13216
+     ],
+     [
+      13375,
+      13344
+     ],
+     [
+      13503,
+      13472
+     ]
+    ],
+    "NV_RAMIN_SC_PAGE_DIR_BASE_LO": [
+     [
+      5407,
+      5388
+     ],
+     [
+      5535,
+      5516
+     ],
+     [
+      5663,
+      5644
+     ],
+     [
+      5791,
+      5772
+     ],
+     [
+      5919,
+      5900
+     ],
+     [
+      6047,
+      6028
+     ],
+     [
+      6175,
+      6156
+     ],
+     [
+      6303,
+      6284
+     ],
+     [
+      6431,
+      6412
+     ],
+     [
+      6559,
+      6540
+     ],
+     [
+      6687,
+      6668
+     ],
+     [
+      6815,
+      6796
+     ],
+     [
+      6943,
+      6924
+     ],
+     [
+      7071,
+      7052
+     ],
+     [
+      7199,
+      7180
+     ],
+     [
+      7327,
+      7308
+     ],
+     [
+      7455,
+      7436
+     ],
+     [
+      7583,
+      7564
+     ],
+     [
+      7711,
+      7692
+     ],
+     [
+      7839,
+      7820
+     ],
+     [
+      7967,
+      7948
+     ],
+     [
+      8095,
+      8076
+     ],
+     [
+      8223,
+      8204
+     ],
+     [
+      8351,
+      8332
+     ],
+     [
+      8479,
+      8460
+     ],
+     [
+      8607,
+      8588
+     ],
+     [
+      8735,
+      8716
+     ],
+     [
+      8863,
+      8844
+     ],
+     [
+      8991,
+      8972
+     ],
+     [
+      9119,
+      9100
+     ],
+     [
+      9247,
+      9228
+     ],
+     [
+      9375,
+      9356
+     ],
+     [
+      9503,
+      9484
+     ],
+     [
+      9631,
+      9612
+     ],
+     [
+      9759,
+      9740
+     ],
+     [
+      9887,
+      9868
+     ],
+     [
+      10015,
+      9996
+     ],
+     [
+      10143,
+      10124
+     ],
+     [
+      10271,
+      10252
+     ],
+     [
+      10399,
+      10380
+     ],
+     [
+      10527,
+      10508
+     ],
+     [
+      10655,
+      10636
+     ],
+     [
+      10783,
+      10764
+     ],
+     [
+      10911,
+      10892
+     ],
+     [
+      11039,
+      11020
+     ],
+     [
+      11167,
+      11148
+     ],
+     [
+      11295,
+      11276
+     ],
+     [
+      11423,
+      11404
+     ],
+     [
+      11551,
+      11532
+     ],
+     [
+      11679,
+      11660
+     ],
+     [
+      11807,
+      11788
+     ],
+     [
+      11935,
+      11916
+     ],
+     [
+      12063,
+      12044
+     ],
+     [
+      12191,
+      12172
+     ],
+     [
+      12319,
+      12300
+     ],
+     [
+      12447,
+      12428
+     ],
+     [
+      12575,
+      12556
+     ],
+     [
+      12703,
+      12684
+     ],
+     [
+      12831,
+      12812
+     ],
+     [
+      12959,
+      12940
+     ],
+     [
+      13087,
+      13068
+     ],
+     [
+      13215,
+      13196
+     ],
+     [
+      13343,
+      13324
+     ],
+     [
+      13471,
+      13452
+     ]
+    ],
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET": [
+     [
+      5377,
+      5376
+     ],
+     [
+      5505,
+      5504
+     ],
+     [
+      5633,
+      5632
+     ],
+     [
+      5761,
+      5760
+     ],
+     [
+      5889,
+      5888
+     ],
+     [
+      6017,
+      6016
+     ],
+     [
+      6145,
+      6144
+     ],
+     [
+      6273,
+      6272
+     ],
+     [
+      6401,
+      6400
+     ],
+     [
+      6529,
+      6528
+     ],
+     [
+      6657,
+      6656
+     ],
+     [
+      6785,
+      6784
+     ],
+     [
+      6913,
+      6912
+     ],
+     [
+      7041,
+      7040
+     ],
+     [
+      7169,
+      7168
+     ],
+     [
+      7297,
+      7296
+     ],
+     [
+      7425,
+      7424
+     ],
+     [
+      7553,
+      7552
+     ],
+     [
+      7681,
+      7680
+     ],
+     [
+      7809,
+      7808
+     ],
+     [
+      7937,
+      7936
+     ],
+     [
+      8065,
+      8064
+     ],
+     [
+      8193,
+      8192
+     ],
+     [
+      8321,
+      8320
+     ],
+     [
+      8449,
+      8448
+     ],
+     [
+      8577,
+      8576
+     ],
+     [
+      8705,
+      8704
+     ],
+     [
+      8833,
+      8832
+     ],
+     [
+      8961,
+      8960
+     ],
+     [
+      9089,
+      9088
+     ],
+     [
+      9217,
+      9216
+     ],
+     [
+      9345,
+      9344
+     ],
+     [
+      9473,
+      9472
+     ],
+     [
+      9601,
+      9600
+     ],
+     [
+      9729,
+      9728
+     ],
+     [
+      9857,
+      9856
+     ],
+     [
+      9985,
+      9984
+     ],
+     [
+      10113,
+      10112
+     ],
+     [
+      10241,
+      10240
+     ],
+     [
+      10369,
+      10368
+     ],
+     [
+      10497,
+      10496
+     ],
+     [
+      10625,
+      10624
+     ],
+     [
+      10753,
+      10752
+     ],
+     [
+      10881,
+      10880
+     ],
+     [
+      11009,
+      11008
+     ],
+     [
+      11137,
+      11136
+     ],
+     [
+      11265,
+      11264
+     ],
+     [
+      11393,
+      11392
+     ],
+     [
+      11521,
+      11520
+     ],
+     [
+      11649,
+      11648
+     ],
+     [
+      11777,
+      11776
+     ],
+     [
+      11905,
+      11904
+     ],
+     [
+      12033,
+      12032
+     ],
+     [
+      12161,
+      12160
+     ],
+     [
+      12289,
+      12288
+     ],
+     [
+      12417,
+      12416
+     ],
+     [
+      12545,
+      12544
+     ],
+     [
+      12673,
+      12672
+     ],
+     [
+      12801,
+      12800
+     ],
+     [
+      12929,
+      12928
+     ],
+     [
+      13057,
+      13056
+     ],
+     [
+      13185,
+      13184
+     ],
+     [
+      13313,
+      13312
+     ],
+     [
+      13441,
+      13440
+     ]
+    ],
+    "NV_RAMIN_SC_PASID": [
+     [
+      5459,
+      5440
+     ],
+     [
+      5587,
+      5568
+     ],
+     [
+      5715,
+      5696
+     ],
+     [
+      5843,
+      5824
+     ],
+     [
+      5971,
+      5952
+     ],
+     [
+      6099,
+      6080
+     ],
+     [
+      6227,
+      6208
+     ],
+     [
+      6355,
+      6336
+     ],
+     [
+      6483,
+      6464
+     ],
+     [
+      6611,
+      6592
+     ],
+     [
+      6739,
+      6720
+     ],
+     [
+      6867,
+      6848
+     ],
+     [
+      6995,
+      6976
+     ],
+     [
+      7123,
+      7104
+     ],
+     [
+      7251,
+      7232
+     ],
+     [
+      7379,
+      7360
+     ],
+     [
+      7507,
+      7488
+     ],
+     [
+      7635,
+      7616
+     ],
+     [
+      7763,
+      7744
+     ],
+     [
+      7891,
+      7872
+     ],
+     [
+      8019,
+      8000
+     ],
+     [
+      8147,
+      8128
+     ],
+     [
+      8275,
+      8256
+     ],
+     [
+      8403,
+      8384
+     ],
+     [
+      8531,
+      8512
+     ],
+     [
+      8659,
+      8640
+     ],
+     [
+      8787,
+      8768
+     ],
+     [
+      8915,
+      8896
+     ],
+     [
+      9043,
+      9024
+     ],
+     [
+      9171,
+      9152
+     ],
+     [
+      9299,
+      9280
+     ],
+     [
+      9427,
+      9408
+     ],
+     [
+      9555,
+      9536
+     ],
+     [
+      9683,
+      9664
+     ],
+     [
+      9811,
+      9792
+     ],
+     [
+      9939,
+      9920
+     ],
+     [
+      10067,
+      10048
+     ],
+     [
+      10195,
+      10176
+     ],
+     [
+      10323,
+      10304
+     ],
+     [
+      10451,
+      10432
+     ],
+     [
+      10579,
+      10560
+     ],
+     [
+      10707,
+      10688
+     ],
+     [
+      10835,
+      10816
+     ],
+     [
+      10963,
+      10944
+     ],
+     [
+      11091,
+      11072
+     ],
+     [
+      11219,
+      11200
+     ],
+     [
+      11347,
+      11328
+     ],
+     [
+      11475,
+      11456
+     ],
+     [
+      11603,
+      11584
+     ],
+     [
+      11731,
+      11712
+     ],
+     [
+      11859,
+      11840
+     ],
+     [
+      11987,
+      11968
+     ],
+     [
+      12115,
+      12096
+     ],
+     [
+      12243,
+      12224
+     ],
+     [
+      12371,
+      12352
+     ],
+     [
+      12499,
+      12480
+     ],
+     [
+      12627,
+      12608
+     ],
+     [
+      12755,
+      12736
+     ],
+     [
+      12883,
+      12864
+     ],
+     [
+      13011,
+      12992
+     ],
+     [
+      13139,
+      13120
+     ],
+     [
+      13267,
+      13248
+     ],
+     [
+      13395,
+      13376
+     ],
+     [
+      13523,
+      13504
+     ]
+    ],
+    "NV_RAMIN_SC_PDB_VALID": [
+     [
+      5312,
+      5312
+     ],
+     [
+      5313,
+      5313
+     ],
+     [
+      5314,
+      5314
+     ],
+     [
+      5315,
+      5315
+     ],
+     [
+      5316,
+      5316
+     ],
+     [
+      5317,
+      5317
+     ],
+     [
+      5318,
+      5318
+     ],
+     [
+      5319,
+      5319
+     ],
+     [
+      5320,
+      5320
+     ],
+     [
+      5321,
+      5321
+     ],
+     [
+      5322,
+      5322
+     ],
+     [
+      5323,
+      5323
+     ],
+     [
+      5324,
+      5324
+     ],
+     [
+      5325,
+      5325
+     ],
+     [
+      5326,
+      5326
+     ],
+     [
+      5327,
+      5327
+     ],
+     [
+      5328,
+      5328
+     ],
+     [
+      5329,
+      5329
+     ],
+     [
+      5330,
+      5330
+     ],
+     [
+      5331,
+      5331
+     ],
+     [
+      5332,
+      5332
+     ],
+     [
+      5333,
+      5333
+     ],
+     [
+      5334,
+      5334
+     ],
+     [
+      5335,
+      5335
+     ],
+     [
+      5336,
+      5336
+     ],
+     [
+      5337,
+      5337
+     ],
+     [
+      5338,
+      5338
+     ],
+     [
+      5339,
+      5339
+     ],
+     [
+      5340,
+      5340
+     ],
+     [
+      5341,
+      5341
+     ],
+     [
+      5342,
+      5342
+     ],
+     [
+      5343,
+      5343
+     ],
+     [
+      5344,
+      5344
+     ],
+     [
+      5345,
+      5345
+     ],
+     [
+      5346,
+      5346
+     ],
+     [
+      5347,
+      5347
+     ],
+     [
+      5348,
+      5348
+     ],
+     [
+      5349,
+      5349
+     ],
+     [
+      5350,
+      5350
+     ],
+     [
+      5351,
+      5351
+     ],
+     [
+      5352,
+      5352
+     ],
+     [
+      5353,
+      5353
+     ],
+     [
+      5354,
+      5354
+     ],
+     [
+      5355,
+      5355
+     ],
+     [
+      5356,
+      5356
+     ],
+     [
+      5357,
+      5357
+     ],
+     [
+      5358,
+      5358
+     ],
+     [
+      5359,
+      5359
+     ],
+     [
+      5360,
+      5360
+     ],
+     [
+      5361,
+      5361
+     ],
+     [
+      5362,
+      5362
+     ],
+     [
+      5363,
+      5363
+     ],
+     [
+      5364,
+      5364
+     ],
+     [
+      5365,
+      5365
+     ],
+     [
+      5366,
+      5366
+     ],
+     [
+      5367,
+      5367
+     ],
+     [
+      5368,
+      5368
+     ],
+     [
+      5369,
+      5369
+     ],
+     [
+      5370,
+      5370
+     ],
+     [
+      5371,
+      5371
+     ],
+     [
+      5372,
+      5372
+     ],
+     [
+      5373,
+      5373
+     ],
+     [
+      5374,
+      5374
+     ],
+     [
+      5375,
+      5375
+     ]
+    ],
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT": [
+     [
+      5386,
+      5386
+     ],
+     [
+      5514,
+      5514
+     ],
+     [
+      5642,
+      5642
+     ],
+     [
+      5770,
+      5770
+     ],
+     [
+      5898,
+      5898
+     ],
+     [
+      6026,
+      6026
+     ],
+     [
+      6154,
+      6154
+     ],
+     [
+      6282,
+      6282
+     ],
+     [
+      6410,
+      6410
+     ],
+     [
+      6538,
+      6538
+     ],
+     [
+      6666,
+      6666
+     ],
+     [
+      6794,
+      6794
+     ],
+     [
+      6922,
+      6922
+     ],
+     [
+      7050,
+      7050
+     ],
+     [
+      7178,
+      7178
+     ],
+     [
+      7306,
+      7306
+     ],
+     [
+      7434,
+      7434
+     ],
+     [
+      7562,
+      7562
+     ],
+     [
+      7690,
+      7690
+     ],
+     [
+      7818,
+      7818
+     ],
+     [
+      7946,
+      7946
+     ],
+     [
+      8074,
+      8074
+     ],
+     [
+      8202,
+      8202
+     ],
+     [
+      8330,
+      8330
+     ],
+     [
+      8458,
+      8458
+     ],
+     [
+      8586,
+      8586
+     ],
+     [
+      8714,
+      8714
+     ],
+     [
+      8842,
+      8842
+     ],
+     [
+      8970,
+      8970
+     ],
+     [
+      9098,
+      9098
+     ],
+     [
+      9226,
+      9226
+     ],
+     [
+      9354,
+      9354
+     ],
+     [
+      9482,
+      9482
+     ],
+     [
+      9610,
+      9610
+     ],
+     [
+      9738,
+      9738
+     ],
+     [
+      9866,
+      9866
+     ],
+     [
+      9994,
+      9994
+     ],
+     [
+      10122,
+      10122
+     ],
+     [
+      10250,
+      10250
+     ],
+     [
+      10378,
+      10378
+     ],
+     [
+      10506,
+      10506
+     ],
+     [
+      10634,
+      10634
+     ],
+     [
+      10762,
+      10762
+     ],
+     [
+      10890,
+      10890
+     ],
+     [
+      11018,
+      11018
+     ],
+     [
+      11146,
+      11146
+     ],
+     [
+      11274,
+      11274
+     ],
+     [
+      11402,
+      11402
+     ],
+     [
+      11530,
+      11530
+     ],
+     [
+      11658,
+      11658
+     ],
+     [
+      11786,
+      11786
+     ],
+     [
+      11914,
+      11914
+     ],
+     [
+      12042,
+      12042
+     ],
+     [
+      12170,
+      12170
+     ],
+     [
+      12298,
+      12298
+     ],
+     [
+      12426,
+      12426
+     ],
+     [
+      12554,
+      12554
+     ],
+     [
+      12682,
+      12682
+     ],
+     [
+      12810,
+      12810
+     ],
+     [
+      12938,
+      12938
+     ],
+     [
+      13066,
+      13066
+     ],
+     [
+      13194,
+      13194
+     ],
+     [
+      13322,
+      13322
+     ],
+     [
+      13450,
+      13450
+     ]
+    ]
+   },
+   "method_fifo_slots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "references": [
+    {
+     "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+     "path": "manuals/ampere/ga100/dev_ram.ref.txt",
+     "repository": "NVIDIA/open-gpu-doc",
+     "sha256": "0c4027100d0fa389ee32f9ed0db932c708f952431111600163bd009f071867a0",
+     "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/ampere/ga100/dev_ram.ref.txt"
+    },
+    {
+     "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+     "path": "manuals/ampere/ga100/dev_pbdma.ref.txt",
+     "repository": "NVIDIA/open-gpu-doc",
+     "sha256": "3d17bab0ab33501e44a2a4e1308bd569af3a96e492292145f080db767dae2355",
+     "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/ampere/ga100/dev_pbdma.ref.txt"
+    },
+    {
+     "commit": "adc218676eef25575469234709c2d87185ca223a",
+     "path": "drivers/gpu/drm/nouveau/nvkm/engine/device/base.c",
+     "repository": "torvalds/linux",
+     "sha256": "ac7eb1bbffb41b43b336cc59eaca86b7317632a0b353805b4359af78b70ef7ab",
+     "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c"
+    },
+    {
+     "commit": "adc218676eef25575469234709c2d87185ca223a",
+     "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga102.c",
+     "repository": "torvalds/linux",
+     "sha256": "46b62c5495f5ade0bdf20ce5f1626423a9b9c9d442bc944a3149544a8b0aa70b",
+     "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga102.c"
+    },
+    {
+     "commit": "adc218676eef25575469234709c2d87185ca223a",
+     "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga100.c",
+     "repository": "torvalds/linux",
+     "sha256": "27211489571b6364cd8fdf2482cce128af069fc0996cddbe917ac2bfd4977af2",
+     "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga100.c"
+    }
+   ],
+   "supported_chips": [
+    "GA106"
+   ]
+  },
+  "TU106": {
+   "driver_header": "src/common/inc/swref/published/volta/gv100/dev_ram.h",
+   "driver_header_sha256": "f5d107d21588b367abac18214de1fb92b207a69c433e6cc87ddb8786028c77b1",
+   "driver_sources": {
+    "src/common/inc/swref/published/volta/gv100/dev_ram.h": "f5d107d21588b367abac18214de1fb92b207a69c433e6cc87ddb8786028c77b1",
+    "src/common/sdk/nvidia/inc/class/clc46f.h": "f969ba1f00b41ef941579a5afdeab3c91d8241832cee71adb167a3ff1dabb58e",
+    "src/nvidia/generated/g_kern_gmmu_nvoc.c": "e941f765507d5827a903a04072942ecf0dd2cd34932cba658eb2b306332d38e1",
+    "src/nvidia/generated/g_kern_gmmu_nvoc.h": "01d321fb2a9017c71e2f8f3dcc9b20c9d863b533bcc2cf1a430972a8f917a4fa",
+    "src/nvidia/src/kernel/gpu/mmu/arch/volta/kern_gmmu_gv100.c": "9bb273ccb97365c9a549b80161721cf8d27c428f0cf344ef6b0a13bacf734ae0"
+   },
+   "fields": {
+    "NV_PPBDMA_DATA0_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA0_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA0__SIZE_1": 12,
+    "NV_PPBDMA_DATA1_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA1_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA1__SIZE_1": 12,
+    "NV_PPBDMA_DATA2_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA2_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA2__SIZE_1": 12,
+    "NV_PPBDMA_DATA3_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_DATA3_VALUE_ZERO": 0,
+    "NV_PPBDMA_DATA3__SIZE_1": 12,
+    "NV_PPBDMA_GET_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_GET_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GET_HI__SIZE_1": 12,
+    "NV_PPBDMA_GET_OFFSET": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_GET_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GET__SIZE_1": 12,
+    "NV_PPBDMA_GP_BASE_HI_LIMIT2": [
+     20,
+     16
+    ],
+    "NV_PPBDMA_GP_BASE_HI_LIMIT2_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_GP_BASE_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI_RSVDA": [
+     15,
+     8
+    ],
+    "NV_PPBDMA_GP_BASE_HI_RSVDA_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI_RSVDB": [
+     31,
+     21
+    ],
+    "NV_PPBDMA_GP_BASE_HI_RSVDB_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_HI__SIZE_1": 12,
+    "NV_PPBDMA_GP_BASE_OFFSET": [
+     31,
+     3
+    ],
+    "NV_PPBDMA_GP_BASE_OFFSET_ZERO": 0,
+    "NV_PPBDMA_GP_BASE_RSVD": [
+     2,
+     0
+    ],
+    "NV_PPBDMA_GP_BASE_RSVD_ZERO": 0,
+    "NV_PPBDMA_GP_BASE__SIZE_1": 12,
+    "NV_PPBDMA_GP_ENTRY__SIZE": 8,
+    "NV_PPBDMA_METHOD0_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD0_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD0_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD0_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD0_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD0_INCR": [
+     0,
+     0
+    ],
+    "NV_PPBDMA_METHOD0_INCR_FALSE": 0,
+    "NV_PPBDMA_METHOD0_INCR_TRUE": 1,
+    "NV_PPBDMA_METHOD0_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD0_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD0_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD0_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD0_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD0__SIZE_1": 12,
+    "NV_PPBDMA_METHOD1_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD1_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD1_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD1_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD1_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD1_INCR": [
+     0,
+     0
+    ],
+    "NV_PPBDMA_METHOD1_INCR_FALSE": 0,
+    "NV_PPBDMA_METHOD1_INCR_TRUE": 1,
+    "NV_PPBDMA_METHOD1_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD1_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD1_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD1_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD1_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD1__SIZE_1": 12,
+    "NV_PPBDMA_METHOD2_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD2_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD2_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD2_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD2_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD2_INCR": [
+     0,
+     0
+    ],
+    "NV_PPBDMA_METHOD2_INCR_FALSE": 0,
+    "NV_PPBDMA_METHOD2_INCR_TRUE": 1,
+    "NV_PPBDMA_METHOD2_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD2_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD2_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD2_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD2_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD2__SIZE_1": 12,
+    "NV_PPBDMA_METHOD3_ADDR": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_METHOD3_ADDR_NULL": 0,
+    "NV_PPBDMA_METHOD3_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_METHOD3_FIRST_FALSE": 0,
+    "NV_PPBDMA_METHOD3_FIRST_TRUE": 1,
+    "NV_PPBDMA_METHOD3_INCR": [
+     0,
+     0
+    ],
+    "NV_PPBDMA_METHOD3_INCR_FALSE": 0,
+    "NV_PPBDMA_METHOD3_INCR_TRUE": 1,
+    "NV_PPBDMA_METHOD3_SUBCH": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_METHOD3_SUBCH_ZERO": 0,
+    "NV_PPBDMA_METHOD3_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_METHOD3_VALID_FALSE": 0,
+    "NV_PPBDMA_METHOD3_VALID_TRUE": 1,
+    "NV_PPBDMA_METHOD3__SIZE_1": 12,
+    "NV_PPBDMA_METHOD_CRC_VALUE": [
+     31,
+     0
+    ],
+    "NV_PPBDMA_METHOD_CRC_VALUE_ZERO": 0,
+    "NV_PPBDMA_METHOD_CRC__SIZE_1": 12,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL0": [
+     18,
+     18
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL0_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL0_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL1": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL1_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL1_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL2": [
+     26,
+     26
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL2_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL2_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL3": [
+     30,
+     30
+    ],
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL3_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_CONDITIONAL3_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL0": [
+     16,
+     16
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL0_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL0_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL1": [
+     20,
+     20
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL1_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL1_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL2": [
+     24,
+     24
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL2_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL2_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_DATAVAL3": [
+     28,
+     28
+    ],
+    "NV_PPBDMA_PB_COUNT_DATAVAL3_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_DATAVAL3_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL0": [
+     19,
+     19
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL0_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL0_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL1": [
+     23,
+     23
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL1_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL1_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL2": [
+     27,
+     27
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL2_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL2_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_FINAL3": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_PB_COUNT_FINAL3_FALSE": 0,
+    "NV_PPBDMA_PB_COUNT_FINAL3_TRUE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL0": [
+     17,
+     17
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL0_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL0_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL1": [
+     21,
+     21
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL1_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL1_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL2": [
+     25,
+     25
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL2_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL2_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_LEVEL3": [
+     29,
+     29
+    ],
+    "NV_PPBDMA_PB_COUNT_LEVEL3_MAIN": 0,
+    "NV_PPBDMA_PB_COUNT_LEVEL3_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_COUNT_VALUE": [
+     12,
+     0
+    ],
+    "NV_PPBDMA_PB_COUNT_VALUE_ZERO": 0,
+    "NV_PPBDMA_PB_COUNT__SIZE_1": 12,
+    "NV_PPBDMA_PB_FETCH_ADDR": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_PB_FETCH_ADDR_ZERO": 0,
+    "NV_PPBDMA_PB_FETCH_CONDITIONAL": [
+     0,
+     0
+    ],
+    "NV_PPBDMA_PB_FETCH_CONDITIONAL_FALSE": 0,
+    "NV_PPBDMA_PB_FETCH_CONDITIONAL_TRUE": 1,
+    "NV_PPBDMA_PB_FETCH_HI_ADDR": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_ADDR_ZERO": 0,
+    "NV_PPBDMA_PB_FETCH_HI_LENGTH": [
+     31,
+     11
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_LENGTH_ZERO": 0,
+    "NV_PPBDMA_PB_FETCH_HI_LEVEL": [
+     9,
+     9
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_LEVEL_MAIN": 0,
+    "NV_PPBDMA_PB_FETCH_HI_LEVEL_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_FETCH_HI_SYNC": [
+     10,
+     10
+    ],
+    "NV_PPBDMA_PB_FETCH_HI_SYNC_PROCEED": 0,
+    "NV_PPBDMA_PB_FETCH_HI_SYNC_WAIT": 1,
+    "NV_PPBDMA_PB_FETCH_HI__SIZE_1": 12,
+    "NV_PPBDMA_PB_FETCH__SIZE_1": 12,
+    "NV_PPBDMA_PB_HEADER_CONDITIONAL": [
+     23,
+     23
+    ],
+    "NV_PPBDMA_PB_HEADER_CONDITIONAL_FALSE": 0,
+    "NV_PPBDMA_PB_HEADER_CONDITIONAL_TRUE": 1,
+    "NV_PPBDMA_PB_HEADER_FINAL": [
+     24,
+     24
+    ],
+    "NV_PPBDMA_PB_HEADER_FINAL_FALSE": 0,
+    "NV_PPBDMA_PB_HEADER_FINAL_TRUE": 1,
+    "NV_PPBDMA_PB_HEADER_FIRST": [
+     22,
+     22
+    ],
+    "NV_PPBDMA_PB_HEADER_FIRST_FALSE": 0,
+    "NV_PPBDMA_PB_HEADER_FIRST_TRUE": 1,
+    "NV_PPBDMA_PB_HEADER_LEVEL": [
+     20,
+     20
+    ],
+    "NV_PPBDMA_PB_HEADER_LEVEL_MAIN": 0,
+    "NV_PPBDMA_PB_HEADER_LEVEL_SUBROUTINE": 1,
+    "NV_PPBDMA_PB_HEADER_METHOD": [
+     13,
+     2
+    ],
+    "NV_PPBDMA_PB_HEADER_METHOD_OR_SDMASK": [
+     15,
+     2
+    ],
+    "NV_PPBDMA_PB_HEADER_METHOD_ZERO": 0,
+    "NV_PPBDMA_PB_HEADER_SDMASK": [
+     15,
+     4
+    ],
+    "NV_PPBDMA_PB_HEADER_SUBCHANNEL": [
+     18,
+     16
+    ],
+    "NV_PPBDMA_PB_HEADER_SUBCHANNEL_ZERO": 0,
+    "NV_PPBDMA_PB_HEADER_TYPE": [
+     31,
+     29
+    ],
+    "NV_PPBDMA_PB_HEADER_TYPE_END_SEG": 7,
+    "NV_PPBDMA_PB_HEADER_TYPE_IMMD": 4,
+    "NV_PPBDMA_PB_HEADER_TYPE_INC": 1,
+    "NV_PPBDMA_PB_HEADER_TYPE_INC_ONCE": 5,
+    "NV_PPBDMA_PB_HEADER_TYPE_NON_INC": 3,
+    "NV_PPBDMA_PB_HEADER_TYPE_SSDM": 0,
+    "NV_PPBDMA_PB_HEADER_TYPE_STORE_SDM": 2,
+    "NV_PPBDMA_PB_HEADER_TYPE_USE_SDM": 6,
+    "NV_PPBDMA_PB_HEADER__SIZE_1": 12,
+    "NV_PPBDMA_PUT_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_PUT_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_PUT_HI__SIZE_1": 12,
+    "NV_PPBDMA_PUT_OFFSET": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_PUT_OFFSET_ZERO": 0,
+    "NV_PPBDMA_PUT_RSVD": [
+     1,
+     0
+    ],
+    "NV_PPBDMA_PUT_RSVD_ZERO": 0,
+    "NV_PPBDMA_PUT__SIZE_1": 12,
+    "NV_PPBDMA_SIGNATURE_HW": [
+     15,
+     0
+    ],
+    "NV_PPBDMA_SIGNATURE_HW_HOST_CLASS_ID": 50287,
+    "NV_PPBDMA_SIGNATURE_HW_VALID": 64206,
+    "NV_PPBDMA_SUBDEVICE_CHANNEL_DMA": [
+     29,
+     29
+    ],
+    "NV_PPBDMA_SUBDEVICE_CHANNEL_DMA_DISABLE": 0,
+    "NV_PPBDMA_SUBDEVICE_CHANNEL_DMA_ENABLE": 1,
+    "NV_PPBDMA_SUBDEVICE_ID": [
+     11,
+     0
+    ],
+    "NV_PPBDMA_SUBDEVICE_ID_ENABLE": 4095,
+    "NV_PPBDMA_SUBDEVICE_STATUS": [
+     28,
+     28
+    ],
+    "NV_PPBDMA_SUBDEVICE_STATUS_ACTIVE": 1,
+    "NV_PPBDMA_SUBDEVICE_STATUS_INACTIVE": 0,
+    "NV_PPBDMA_SUBDEVICE_STORED_MASK": [
+     27,
+     16
+    ],
+    "NV_PPBDMA_SUBDEVICE_STORED_MASK_ENABLE": 4095,
+    "NV_PPBDMA_SUBDEVICE__SIZE_1": 12,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_OFFSET": [
+     7,
+     0
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_OFFSET_ZERO": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_VALID": [
+     31,
+     31
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_VALID_FALSE": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI_VALID_TRUE": 1,
+    "NV_PPBDMA_TOP_LEVEL_GET_HI__SIZE_1": 12,
+    "NV_PPBDMA_TOP_LEVEL_GET_OFFSET": [
+     31,
+     2
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_OFFSET_ZERO": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET_RSVD": [
+     1,
+     0
+    ],
+    "NV_PPBDMA_TOP_LEVEL_GET_RSVD_ZERO": 0,
+    "NV_PPBDMA_TOP_LEVEL_GET__SIZE_1": 12,
+    "NV_RAMFC_DATA0": [
+     1599,
+     1568
+    ],
+    "NV_RAMFC_DATA1": [
+     1663,
+     1632
+    ],
+    "NV_RAMFC_DATA2": [
+     1727,
+     1696
+    ],
+    "NV_RAMFC_DATA3": [
+     1791,
+     1760
+    ],
+    "NV_RAMFC_GP_BASE": [
+     607,
+     576
+    ],
+    "NV_RAMFC_GP_BASE_HI": [
+     639,
+     608
+    ],
+    "NV_RAMFC_GP_CRC": [
+     959,
+     928
+    ],
+    "NV_RAMFC_GP_FETCH": [
+     671,
+     640
+    ],
+    "NV_RAMFC_GP_GET": [
+     191,
+     160
+    ],
+    "NV_RAMFC_GP_PUT": [
+     31,
+     0
+    ],
+    "NV_RAMFC_METHOD0": [
+     1567,
+     1536
+    ],
+    "NV_RAMFC_METHOD1": [
+     1631,
+     1600
+    ],
+    "NV_RAMFC_METHOD2": [
+     1695,
+     1664
+    ],
+    "NV_RAMFC_METHOD3": [
+     1759,
+     1728
+    ],
+    "NV_RAMFC_METHOD_CRC": [
+     1439,
+     1408
+    ],
+    "NV_RAMFC_PB_COUNT": [
+     1119,
+     1088
+    ],
+    "NV_RAMFC_PB_CRC": [
+     1247,
+     1216
+    ],
+    "NV_RAMFC_PB_FETCH": [
+     703,
+     672
+    ],
+    "NV_RAMFC_PB_FETCH_HI": [
+     735,
+     704
+    ],
+    "NV_RAMFC_PB_GET": [
+     223,
+     192
+    ],
+    "NV_RAMFC_PB_GET_HI": [
+     255,
+     224
+    ],
+    "NV_RAMFC_PB_HEADER": [
+     1087,
+     1056
+    ],
+    "NV_RAMFC_PB_PUT": [
+     767,
+     736
+    ],
+    "NV_RAMFC_PB_PUT_HI": [
+     799,
+     768
+    ],
+    "NV_RAMFC_PB_TOP_LEVEL_GET": [
+     287,
+     256
+    ],
+    "NV_RAMFC_PB_TOP_LEVEL_GET_HI": [
+     319,
+     288
+    ],
+    "NV_RAMFC_SIGNATURE": [
+     159,
+     128
+    ],
+    "NV_RAMFC_SUBDEVICE": [
+     1215,
+     1184
+    ],
+    "NV_RAMIN_BASE_SHIFT": 12,
+    "NV_RAMIN_ENABLE_ATS": [
+     4351,
+     4351
+    ],
+    "NV_RAMIN_ENABLE_ATS_FALSE": 0,
+    "NV_RAMIN_ENABLE_ATS_TRUE": 1,
+    "NV_RAMIN_SC_BIG_PAGE_SIZE_64KB": 1,
+    "NV_RAMIN_SC_BIG_PAGE_SIZE__SIZE_1": 64,
+    "NV_RAMIN_SC_ENABLE_ATS__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_GCC_DISABLED": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_GCC_ENABLED": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_GCC__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_TEX_DISABLED": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_TEX_ENABLED": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_FAULT_REPLAY_TEX__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_HI__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_LO__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_INVALID": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_SYS_MEM_COHERENT": 2,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_SYS_MEM_NONCOHERENT": 3,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET_VID_MEM": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET__SIZE_1": 64,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_VOL_FALSE": 0,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_VOL_TRUE": 1,
+    "NV_RAMIN_SC_PAGE_DIR_BASE_VOL__SIZE_1": 64,
+    "NV_RAMIN_SC_PASID__SIZE_1": 64,
+    "NV_RAMIN_SC_PDB_VALID_FALSE": 0,
+    "NV_RAMIN_SC_PDB_VALID_TRUE": 1,
+    "NV_RAMIN_SC_PDB_VALID__SIZE_1": 64,
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT_FALSE": 0,
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT_TRUE": 1,
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT__SIZE_1": 64,
+    "NV_RAMUSERD_CHAN_SIZE": 512,
+    "NV_RAMUSERD_GP_GET": [
+     1119,
+     1088
+    ],
+    "NV_RAMUSERD_GP_PUT": [
+     1151,
+     1120
+    ]
+   },
+   "indexed": {
+    "NV_RAMIN_SC_BIG_PAGE_SIZE": [
+     [
+      5387,
+      5387
+     ],
+     [
+      5515,
+      5515
+     ],
+     [
+      5643,
+      5643
+     ],
+     [
+      5771,
+      5771
+     ],
+     [
+      5899,
+      5899
+     ],
+     [
+      6027,
+      6027
+     ],
+     [
+      6155,
+      6155
+     ],
+     [
+      6283,
+      6283
+     ],
+     [
+      6411,
+      6411
+     ],
+     [
+      6539,
+      6539
+     ],
+     [
+      6667,
+      6667
+     ],
+     [
+      6795,
+      6795
+     ],
+     [
+      6923,
+      6923
+     ],
+     [
+      7051,
+      7051
+     ],
+     [
+      7179,
+      7179
+     ],
+     [
+      7307,
+      7307
+     ],
+     [
+      7435,
+      7435
+     ],
+     [
+      7563,
+      7563
+     ],
+     [
+      7691,
+      7691
+     ],
+     [
+      7819,
+      7819
+     ],
+     [
+      7947,
+      7947
+     ],
+     [
+      8075,
+      8075
+     ],
+     [
+      8203,
+      8203
+     ],
+     [
+      8331,
+      8331
+     ],
+     [
+      8459,
+      8459
+     ],
+     [
+      8587,
+      8587
+     ],
+     [
+      8715,
+      8715
+     ],
+     [
+      8843,
+      8843
+     ],
+     [
+      8971,
+      8971
+     ],
+     [
+      9099,
+      9099
+     ],
+     [
+      9227,
+      9227
+     ],
+     [
+      9355,
+      9355
+     ],
+     [
+      9483,
+      9483
+     ],
+     [
+      9611,
+      9611
+     ],
+     [
+      9739,
+      9739
+     ],
+     [
+      9867,
+      9867
+     ],
+     [
+      9995,
+      9995
+     ],
+     [
+      10123,
+      10123
+     ],
+     [
+      10251,
+      10251
+     ],
+     [
+      10379,
+      10379
+     ],
+     [
+      10507,
+      10507
+     ],
+     [
+      10635,
+      10635
+     ],
+     [
+      10763,
+      10763
+     ],
+     [
+      10891,
+      10891
+     ],
+     [
+      11019,
+      11019
+     ],
+     [
+      11147,
+      11147
+     ],
+     [
+      11275,
+      11275
+     ],
+     [
+      11403,
+      11403
+     ],
+     [
+      11531,
+      11531
+     ],
+     [
+      11659,
+      11659
+     ],
+     [
+      11787,
+      11787
+     ],
+     [
+      11915,
+      11915
+     ],
+     [
+      12043,
+      12043
+     ],
+     [
+      12171,
+      12171
+     ],
+     [
+      12299,
+      12299
+     ],
+     [
+      12427,
+      12427
+     ],
+     [
+      12555,
+      12555
+     ],
+     [
+      12683,
+      12683
+     ],
+     [
+      12811,
+      12811
+     ],
+     [
+      12939,
+      12939
+     ],
+     [
+      13067,
+      13067
+     ],
+     [
+      13195,
+      13195
+     ],
+     [
+      13323,
+      13323
+     ],
+     [
+      13451,
+      13451
+     ]
+    ],
+    "NV_RAMIN_SC_ENABLE_ATS": [
+     [
+      5471,
+      5471
+     ],
+     [
+      5599,
+      5599
+     ],
+     [
+      5727,
+      5727
+     ],
+     [
+      5855,
+      5855
+     ],
+     [
+      5983,
+      5983
+     ],
+     [
+      6111,
+      6111
+     ],
+     [
+      6239,
+      6239
+     ],
+     [
+      6367,
+      6367
+     ],
+     [
+      6495,
+      6495
+     ],
+     [
+      6623,
+      6623
+     ],
+     [
+      6751,
+      6751
+     ],
+     [
+      6879,
+      6879
+     ],
+     [
+      7007,
+      7007
+     ],
+     [
+      7135,
+      7135
+     ],
+     [
+      7263,
+      7263
+     ],
+     [
+      7391,
+      7391
+     ],
+     [
+      7519,
+      7519
+     ],
+     [
+      7647,
+      7647
+     ],
+     [
+      7775,
+      7775
+     ],
+     [
+      7903,
+      7903
+     ],
+     [
+      8031,
+      8031
+     ],
+     [
+      8159,
+      8159
+     ],
+     [
+      8287,
+      8287
+     ],
+     [
+      8415,
+      8415
+     ],
+     [
+      8543,
+      8543
+     ],
+     [
+      8671,
+      8671
+     ],
+     [
+      8799,
+      8799
+     ],
+     [
+      8927,
+      8927
+     ],
+     [
+      9055,
+      9055
+     ],
+     [
+      9183,
+      9183
+     ],
+     [
+      9311,
+      9311
+     ],
+     [
+      9439,
+      9439
+     ],
+     [
+      9567,
+      9567
+     ],
+     [
+      9695,
+      9695
+     ],
+     [
+      9823,
+      9823
+     ],
+     [
+      9951,
+      9951
+     ],
+     [
+      10079,
+      10079
+     ],
+     [
+      10207,
+      10207
+     ],
+     [
+      10335,
+      10335
+     ],
+     [
+      10463,
+      10463
+     ],
+     [
+      10591,
+      10591
+     ],
+     [
+      10719,
+      10719
+     ],
+     [
+      10847,
+      10847
+     ],
+     [
+      10975,
+      10975
+     ],
+     [
+      11103,
+      11103
+     ],
+     [
+      11231,
+      11231
+     ],
+     [
+      11359,
+      11359
+     ],
+     [
+      11487,
+      11487
+     ],
+     [
+      11615,
+      11615
+     ],
+     [
+      11743,
+      11743
+     ],
+     [
+      11871,
+      11871
+     ],
+     [
+      11999,
+      11999
+     ],
+     [
+      12127,
+      12127
+     ],
+     [
+      12255,
+      12255
+     ],
+     [
+      12383,
+      12383
+     ],
+     [
+      12511,
+      12511
+     ],
+     [
+      12639,
+      12639
+     ],
+     [
+      12767,
+      12767
+     ],
+     [
+      12895,
+      12895
+     ],
+     [
+      13023,
+      13023
+     ],
+     [
+      13151,
+      13151
+     ],
+     [
+      13279,
+      13279
+     ],
+     [
+      13407,
+      13407
+     ],
+     [
+      13535,
+      13535
+     ]
+    ],
+    "NV_RAMIN_SC_PAGE_DIR_BASE_HI": [
+     [
+      5439,
+      5408
+     ],
+     [
+      5567,
+      5536
+     ],
+     [
+      5695,
+      5664
+     ],
+     [
+      5823,
+      5792
+     ],
+     [
+      5951,
+      5920
+     ],
+     [
+      6079,
+      6048
+     ],
+     [
+      6207,
+      6176
+     ],
+     [
+      6335,
+      6304
+     ],
+     [
+      6463,
+      6432
+     ],
+     [
+      6591,
+      6560
+     ],
+     [
+      6719,
+      6688
+     ],
+     [
+      6847,
+      6816
+     ],
+     [
+      6975,
+      6944
+     ],
+     [
+      7103,
+      7072
+     ],
+     [
+      7231,
+      7200
+     ],
+     [
+      7359,
+      7328
+     ],
+     [
+      7487,
+      7456
+     ],
+     [
+      7615,
+      7584
+     ],
+     [
+      7743,
+      7712
+     ],
+     [
+      7871,
+      7840
+     ],
+     [
+      7999,
+      7968
+     ],
+     [
+      8127,
+      8096
+     ],
+     [
+      8255,
+      8224
+     ],
+     [
+      8383,
+      8352
+     ],
+     [
+      8511,
+      8480
+     ],
+     [
+      8639,
+      8608
+     ],
+     [
+      8767,
+      8736
+     ],
+     [
+      8895,
+      8864
+     ],
+     [
+      9023,
+      8992
+     ],
+     [
+      9151,
+      9120
+     ],
+     [
+      9279,
+      9248
+     ],
+     [
+      9407,
+      9376
+     ],
+     [
+      9535,
+      9504
+     ],
+     [
+      9663,
+      9632
+     ],
+     [
+      9791,
+      9760
+     ],
+     [
+      9919,
+      9888
+     ],
+     [
+      10047,
+      10016
+     ],
+     [
+      10175,
+      10144
+     ],
+     [
+      10303,
+      10272
+     ],
+     [
+      10431,
+      10400
+     ],
+     [
+      10559,
+      10528
+     ],
+     [
+      10687,
+      10656
+     ],
+     [
+      10815,
+      10784
+     ],
+     [
+      10943,
+      10912
+     ],
+     [
+      11071,
+      11040
+     ],
+     [
+      11199,
+      11168
+     ],
+     [
+      11327,
+      11296
+     ],
+     [
+      11455,
+      11424
+     ],
+     [
+      11583,
+      11552
+     ],
+     [
+      11711,
+      11680
+     ],
+     [
+      11839,
+      11808
+     ],
+     [
+      11967,
+      11936
+     ],
+     [
+      12095,
+      12064
+     ],
+     [
+      12223,
+      12192
+     ],
+     [
+      12351,
+      12320
+     ],
+     [
+      12479,
+      12448
+     ],
+     [
+      12607,
+      12576
+     ],
+     [
+      12735,
+      12704
+     ],
+     [
+      12863,
+      12832
+     ],
+     [
+      12991,
+      12960
+     ],
+     [
+      13119,
+      13088
+     ],
+     [
+      13247,
+      13216
+     ],
+     [
+      13375,
+      13344
+     ],
+     [
+      13503,
+      13472
+     ]
+    ],
+    "NV_RAMIN_SC_PAGE_DIR_BASE_LO": [
+     [
+      5407,
+      5388
+     ],
+     [
+      5535,
+      5516
+     ],
+     [
+      5663,
+      5644
+     ],
+     [
+      5791,
+      5772
+     ],
+     [
+      5919,
+      5900
+     ],
+     [
+      6047,
+      6028
+     ],
+     [
+      6175,
+      6156
+     ],
+     [
+      6303,
+      6284
+     ],
+     [
+      6431,
+      6412
+     ],
+     [
+      6559,
+      6540
+     ],
+     [
+      6687,
+      6668
+     ],
+     [
+      6815,
+      6796
+     ],
+     [
+      6943,
+      6924
+     ],
+     [
+      7071,
+      7052
+     ],
+     [
+      7199,
+      7180
+     ],
+     [
+      7327,
+      7308
+     ],
+     [
+      7455,
+      7436
+     ],
+     [
+      7583,
+      7564
+     ],
+     [
+      7711,
+      7692
+     ],
+     [
+      7839,
+      7820
+     ],
+     [
+      7967,
+      7948
+     ],
+     [
+      8095,
+      8076
+     ],
+     [
+      8223,
+      8204
+     ],
+     [
+      8351,
+      8332
+     ],
+     [
+      8479,
+      8460
+     ],
+     [
+      8607,
+      8588
+     ],
+     [
+      8735,
+      8716
+     ],
+     [
+      8863,
+      8844
+     ],
+     [
+      8991,
+      8972
+     ],
+     [
+      9119,
+      9100
+     ],
+     [
+      9247,
+      9228
+     ],
+     [
+      9375,
+      9356
+     ],
+     [
+      9503,
+      9484
+     ],
+     [
+      9631,
+      9612
+     ],
+     [
+      9759,
+      9740
+     ],
+     [
+      9887,
+      9868
+     ],
+     [
+      10015,
+      9996
+     ],
+     [
+      10143,
+      10124
+     ],
+     [
+      10271,
+      10252
+     ],
+     [
+      10399,
+      10380
+     ],
+     [
+      10527,
+      10508
+     ],
+     [
+      10655,
+      10636
+     ],
+     [
+      10783,
+      10764
+     ],
+     [
+      10911,
+      10892
+     ],
+     [
+      11039,
+      11020
+     ],
+     [
+      11167,
+      11148
+     ],
+     [
+      11295,
+      11276
+     ],
+     [
+      11423,
+      11404
+     ],
+     [
+      11551,
+      11532
+     ],
+     [
+      11679,
+      11660
+     ],
+     [
+      11807,
+      11788
+     ],
+     [
+      11935,
+      11916
+     ],
+     [
+      12063,
+      12044
+     ],
+     [
+      12191,
+      12172
+     ],
+     [
+      12319,
+      12300
+     ],
+     [
+      12447,
+      12428
+     ],
+     [
+      12575,
+      12556
+     ],
+     [
+      12703,
+      12684
+     ],
+     [
+      12831,
+      12812
+     ],
+     [
+      12959,
+      12940
+     ],
+     [
+      13087,
+      13068
+     ],
+     [
+      13215,
+      13196
+     ],
+     [
+      13343,
+      13324
+     ],
+     [
+      13471,
+      13452
+     ]
+    ],
+    "NV_RAMIN_SC_PAGE_DIR_BASE_TARGET": [
+     [
+      5377,
+      5376
+     ],
+     [
+      5505,
+      5504
+     ],
+     [
+      5633,
+      5632
+     ],
+     [
+      5761,
+      5760
+     ],
+     [
+      5889,
+      5888
+     ],
+     [
+      6017,
+      6016
+     ],
+     [
+      6145,
+      6144
+     ],
+     [
+      6273,
+      6272
+     ],
+     [
+      6401,
+      6400
+     ],
+     [
+      6529,
+      6528
+     ],
+     [
+      6657,
+      6656
+     ],
+     [
+      6785,
+      6784
+     ],
+     [
+      6913,
+      6912
+     ],
+     [
+      7041,
+      7040
+     ],
+     [
+      7169,
+      7168
+     ],
+     [
+      7297,
+      7296
+     ],
+     [
+      7425,
+      7424
+     ],
+     [
+      7553,
+      7552
+     ],
+     [
+      7681,
+      7680
+     ],
+     [
+      7809,
+      7808
+     ],
+     [
+      7937,
+      7936
+     ],
+     [
+      8065,
+      8064
+     ],
+     [
+      8193,
+      8192
+     ],
+     [
+      8321,
+      8320
+     ],
+     [
+      8449,
+      8448
+     ],
+     [
+      8577,
+      8576
+     ],
+     [
+      8705,
+      8704
+     ],
+     [
+      8833,
+      8832
+     ],
+     [
+      8961,
+      8960
+     ],
+     [
+      9089,
+      9088
+     ],
+     [
+      9217,
+      9216
+     ],
+     [
+      9345,
+      9344
+     ],
+     [
+      9473,
+      9472
+     ],
+     [
+      9601,
+      9600
+     ],
+     [
+      9729,
+      9728
+     ],
+     [
+      9857,
+      9856
+     ],
+     [
+      9985,
+      9984
+     ],
+     [
+      10113,
+      10112
+     ],
+     [
+      10241,
+      10240
+     ],
+     [
+      10369,
+      10368
+     ],
+     [
+      10497,
+      10496
+     ],
+     [
+      10625,
+      10624
+     ],
+     [
+      10753,
+      10752
+     ],
+     [
+      10881,
+      10880
+     ],
+     [
+      11009,
+      11008
+     ],
+     [
+      11137,
+      11136
+     ],
+     [
+      11265,
+      11264
+     ],
+     [
+      11393,
+      11392
+     ],
+     [
+      11521,
+      11520
+     ],
+     [
+      11649,
+      11648
+     ],
+     [
+      11777,
+      11776
+     ],
+     [
+      11905,
+      11904
+     ],
+     [
+      12033,
+      12032
+     ],
+     [
+      12161,
+      12160
+     ],
+     [
+      12289,
+      12288
+     ],
+     [
+      12417,
+      12416
+     ],
+     [
+      12545,
+      12544
+     ],
+     [
+      12673,
+      12672
+     ],
+     [
+      12801,
+      12800
+     ],
+     [
+      12929,
+      12928
+     ],
+     [
+      13057,
+      13056
+     ],
+     [
+      13185,
+      13184
+     ],
+     [
+      13313,
+      13312
+     ],
+     [
+      13441,
+      13440
+     ]
+    ],
+    "NV_RAMIN_SC_PASID": [
+     [
+      5459,
+      5440
+     ],
+     [
+      5587,
+      5568
+     ],
+     [
+      5715,
+      5696
+     ],
+     [
+      5843,
+      5824
+     ],
+     [
+      5971,
+      5952
+     ],
+     [
+      6099,
+      6080
+     ],
+     [
+      6227,
+      6208
+     ],
+     [
+      6355,
+      6336
+     ],
+     [
+      6483,
+      6464
+     ],
+     [
+      6611,
+      6592
+     ],
+     [
+      6739,
+      6720
+     ],
+     [
+      6867,
+      6848
+     ],
+     [
+      6995,
+      6976
+     ],
+     [
+      7123,
+      7104
+     ],
+     [
+      7251,
+      7232
+     ],
+     [
+      7379,
+      7360
+     ],
+     [
+      7507,
+      7488
+     ],
+     [
+      7635,
+      7616
+     ],
+     [
+      7763,
+      7744
+     ],
+     [
+      7891,
+      7872
+     ],
+     [
+      8019,
+      8000
+     ],
+     [
+      8147,
+      8128
+     ],
+     [
+      8275,
+      8256
+     ],
+     [
+      8403,
+      8384
+     ],
+     [
+      8531,
+      8512
+     ],
+     [
+      8659,
+      8640
+     ],
+     [
+      8787,
+      8768
+     ],
+     [
+      8915,
+      8896
+     ],
+     [
+      9043,
+      9024
+     ],
+     [
+      9171,
+      9152
+     ],
+     [
+      9299,
+      9280
+     ],
+     [
+      9427,
+      9408
+     ],
+     [
+      9555,
+      9536
+     ],
+     [
+      9683,
+      9664
+     ],
+     [
+      9811,
+      9792
+     ],
+     [
+      9939,
+      9920
+     ],
+     [
+      10067,
+      10048
+     ],
+     [
+      10195,
+      10176
+     ],
+     [
+      10323,
+      10304
+     ],
+     [
+      10451,
+      10432
+     ],
+     [
+      10579,
+      10560
+     ],
+     [
+      10707,
+      10688
+     ],
+     [
+      10835,
+      10816
+     ],
+     [
+      10963,
+      10944
+     ],
+     [
+      11091,
+      11072
+     ],
+     [
+      11219,
+      11200
+     ],
+     [
+      11347,
+      11328
+     ],
+     [
+      11475,
+      11456
+     ],
+     [
+      11603,
+      11584
+     ],
+     [
+      11731,
+      11712
+     ],
+     [
+      11859,
+      11840
+     ],
+     [
+      11987,
+      11968
+     ],
+     [
+      12115,
+      12096
+     ],
+     [
+      12243,
+      12224
+     ],
+     [
+      12371,
+      12352
+     ],
+     [
+      12499,
+      12480
+     ],
+     [
+      12627,
+      12608
+     ],
+     [
+      12755,
+      12736
+     ],
+     [
+      12883,
+      12864
+     ],
+     [
+      13011,
+      12992
+     ],
+     [
+      13139,
+      13120
+     ],
+     [
+      13267,
+      13248
+     ],
+     [
+      13395,
+      13376
+     ],
+     [
+      13523,
+      13504
+     ]
+    ],
+    "NV_RAMIN_SC_PDB_VALID": [
+     [
+      5312,
+      5312
+     ],
+     [
+      5313,
+      5313
+     ],
+     [
+      5314,
+      5314
+     ],
+     [
+      5315,
+      5315
+     ],
+     [
+      5316,
+      5316
+     ],
+     [
+      5317,
+      5317
+     ],
+     [
+      5318,
+      5318
+     ],
+     [
+      5319,
+      5319
+     ],
+     [
+      5320,
+      5320
+     ],
+     [
+      5321,
+      5321
+     ],
+     [
+      5322,
+      5322
+     ],
+     [
+      5323,
+      5323
+     ],
+     [
+      5324,
+      5324
+     ],
+     [
+      5325,
+      5325
+     ],
+     [
+      5326,
+      5326
+     ],
+     [
+      5327,
+      5327
+     ],
+     [
+      5328,
+      5328
+     ],
+     [
+      5329,
+      5329
+     ],
+     [
+      5330,
+      5330
+     ],
+     [
+      5331,
+      5331
+     ],
+     [
+      5332,
+      5332
+     ],
+     [
+      5333,
+      5333
+     ],
+     [
+      5334,
+      5334
+     ],
+     [
+      5335,
+      5335
+     ],
+     [
+      5336,
+      5336
+     ],
+     [
+      5337,
+      5337
+     ],
+     [
+      5338,
+      5338
+     ],
+     [
+      5339,
+      5339
+     ],
+     [
+      5340,
+      5340
+     ],
+     [
+      5341,
+      5341
+     ],
+     [
+      5342,
+      5342
+     ],
+     [
+      5343,
+      5343
+     ],
+     [
+      5344,
+      5344
+     ],
+     [
+      5345,
+      5345
+     ],
+     [
+      5346,
+      5346
+     ],
+     [
+      5347,
+      5347
+     ],
+     [
+      5348,
+      5348
+     ],
+     [
+      5349,
+      5349
+     ],
+     [
+      5350,
+      5350
+     ],
+     [
+      5351,
+      5351
+     ],
+     [
+      5352,
+      5352
+     ],
+     [
+      5353,
+      5353
+     ],
+     [
+      5354,
+      5354
+     ],
+     [
+      5355,
+      5355
+     ],
+     [
+      5356,
+      5356
+     ],
+     [
+      5357,
+      5357
+     ],
+     [
+      5358,
+      5358
+     ],
+     [
+      5359,
+      5359
+     ],
+     [
+      5360,
+      5360
+     ],
+     [
+      5361,
+      5361
+     ],
+     [
+      5362,
+      5362
+     ],
+     [
+      5363,
+      5363
+     ],
+     [
+      5364,
+      5364
+     ],
+     [
+      5365,
+      5365
+     ],
+     [
+      5366,
+      5366
+     ],
+     [
+      5367,
+      5367
+     ],
+     [
+      5368,
+      5368
+     ],
+     [
+      5369,
+      5369
+     ],
+     [
+      5370,
+      5370
+     ],
+     [
+      5371,
+      5371
+     ],
+     [
+      5372,
+      5372
+     ],
+     [
+      5373,
+      5373
+     ],
+     [
+      5374,
+      5374
+     ],
+     [
+      5375,
+      5375
+     ]
+    ],
+    "NV_RAMIN_SC_USE_VER2_PT_FORMAT": [
+     [
+      5386,
+      5386
+     ],
+     [
+      5514,
+      5514
+     ],
+     [
+      5642,
+      5642
+     ],
+     [
+      5770,
+      5770
+     ],
+     [
+      5898,
+      5898
+     ],
+     [
+      6026,
+      6026
+     ],
+     [
+      6154,
+      6154
+     ],
+     [
+      6282,
+      6282
+     ],
+     [
+      6410,
+      6410
+     ],
+     [
+      6538,
+      6538
+     ],
+     [
+      6666,
+      6666
+     ],
+     [
+      6794,
+      6794
+     ],
+     [
+      6922,
+      6922
+     ],
+     [
+      7050,
+      7050
+     ],
+     [
+      7178,
+      7178
+     ],
+     [
+      7306,
+      7306
+     ],
+     [
+      7434,
+      7434
+     ],
+     [
+      7562,
+      7562
+     ],
+     [
+      7690,
+      7690
+     ],
+     [
+      7818,
+      7818
+     ],
+     [
+      7946,
+      7946
+     ],
+     [
+      8074,
+      8074
+     ],
+     [
+      8202,
+      8202
+     ],
+     [
+      8330,
+      8330
+     ],
+     [
+      8458,
+      8458
+     ],
+     [
+      8586,
+      8586
+     ],
+     [
+      8714,
+      8714
+     ],
+     [
+      8842,
+      8842
+     ],
+     [
+      8970,
+      8970
+     ],
+     [
+      9098,
+      9098
+     ],
+     [
+      9226,
+      9226
+     ],
+     [
+      9354,
+      9354
+     ],
+     [
+      9482,
+      9482
+     ],
+     [
+      9610,
+      9610
+     ],
+     [
+      9738,
+      9738
+     ],
+     [
+      9866,
+      9866
+     ],
+     [
+      9994,
+      9994
+     ],
+     [
+      10122,
+      10122
+     ],
+     [
+      10250,
+      10250
+     ],
+     [
+      10378,
+      10378
+     ],
+     [
+      10506,
+      10506
+     ],
+     [
+      10634,
+      10634
+     ],
+     [
+      10762,
+      10762
+     ],
+     [
+      10890,
+      10890
+     ],
+     [
+      11018,
+      11018
+     ],
+     [
+      11146,
+      11146
+     ],
+     [
+      11274,
+      11274
+     ],
+     [
+      11402,
+      11402
+     ],
+     [
+      11530,
+      11530
+     ],
+     [
+      11658,
+      11658
+     ],
+     [
+      11786,
+      11786
+     ],
+     [
+      11914,
+      11914
+     ],
+     [
+      12042,
+      12042
+     ],
+     [
+      12170,
+      12170
+     ],
+     [
+      12298,
+      12298
+     ],
+     [
+      12426,
+      12426
+     ],
+     [
+      12554,
+      12554
+     ],
+     [
+      12682,
+      12682
+     ],
+     [
+      12810,
+      12810
+     ],
+     [
+      12938,
+      12938
+     ],
+     [
+      13066,
+      13066
+     ],
+     [
+      13194,
+      13194
+     ],
+     [
+      13322,
+      13322
+     ],
+     [
+      13450,
+      13450
+     ]
+    ]
+   },
+   "method_fifo_slots": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "references": [
+    {
+     "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+     "path": "manuals/turing/tu104/dev_ram.ref.txt",
+     "repository": "NVIDIA/open-gpu-doc",
+     "sha256": "9f64baa92a36af2c8344ef1737086a902b19fd0e2b956340cd33362790cbc1fe",
+     "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/turing/tu104/dev_ram.ref.txt"
+    },
+    {
+     "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+     "path": "manuals/turing/tu104/dev_pbdma.ref.txt",
+     "repository": "NVIDIA/open-gpu-doc",
+     "sha256": "20435e77be160372f8c8d7c32ff3e7c42ca9d65c7a13743d372ba63f350ac597",
+     "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/turing/tu104/dev_pbdma.ref.txt"
+    },
+    {
+     "commit": "adc218676eef25575469234709c2d87185ca223a",
+     "path": "drivers/gpu/drm/nouveau/nvkm/engine/device/base.c",
+     "repository": "torvalds/linux",
+     "sha256": "ac7eb1bbffb41b43b336cc59eaca86b7317632a0b353805b4359af78b70ef7ab",
+     "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c"
+    },
+    {
+     "commit": "adc218676eef25575469234709c2d87185ca223a",
+     "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/tu102.c",
+     "repository": "torvalds/linux",
+     "sha256": "1eb9989e922e627fc6bf56b90f373075683de122d2da1be0371e70eb6dae0fca",
+     "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/tu102.c"
+    },
+    {
+     "commit": "adc218676eef25575469234709c2d87185ca223a",
+     "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c",
+     "repository": "torvalds/linux",
+     "sha256": "48b321b44d5551edd2e752a599fcda28284de6cb63ed9bc8ef9e3191e90c3ad0",
+     "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c"
+    }
+   ],
+   "supported_chips": [
+    "TU106"
+   ]
+  }
+ },
+ "schema": 2,
+ "tag": "550.163.01"
+}

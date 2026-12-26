@@ -1,0 +1,65 @@
+[
+  {
+    "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+    "path": "manuals/ampere/ga100/dev_pbdma.ref.txt",
+    "repository": "NVIDIA/open-gpu-doc",
+    "sha256": "3d17bab0ab33501e44a2a4e1308bd569af3a96e492292145f080db767dae2355",
+    "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/ampere/ga100/dev_pbdma.ref.txt"
+  },
+  {
+    "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+    "path": "manuals/ampere/ga100/dev_ram.ref.txt",
+    "repository": "NVIDIA/open-gpu-doc",
+    "sha256": "0c4027100d0fa389ee32f9ed0db932c708f952431111600163bd009f071867a0",
+    "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/ampere/ga100/dev_ram.ref.txt"
+  },
+  {
+    "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+    "path": "manuals/turing/tu104/dev_pbdma.ref.txt",
+    "repository": "NVIDIA/open-gpu-doc",
+    "sha256": "20435e77be160372f8c8d7c32ff3e7c42ca9d65c7a13743d372ba63f350ac597",
+    "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/turing/tu104/dev_pbdma.ref.txt"
+  },
+  {
+    "commit": "9fdf5c4062007929d9f4e6cbad9c9771fe61b880",
+    "path": "manuals/turing/tu104/dev_ram.ref.txt",
+    "repository": "NVIDIA/open-gpu-doc",
+    "sha256": "9f64baa92a36af2c8344ef1737086a902b19fd0e2b956340cd33362790cbc1fe",
+    "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-doc/9fdf5c4062007929d9f4e6cbad9c9771fe61b880/manuals/turing/tu104/dev_ram.ref.txt"
+  },
+  {
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "drivers/gpu/drm/nouveau/nvkm/engine/device/base.c",
+    "repository": "torvalds/linux",
+    "sha256": "ac7eb1bbffb41b43b336cc59eaca86b7317632a0b353805b4359af78b70ef7ab",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c"
+  },
+  {
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga100.c",
+    "repository": "torvalds/linux",
+    "sha256": "27211489571b6364cd8fdf2482cce128af069fc0996cddbe917ac2bfd4977af2",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga100.c"
+  },
+  {
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga102.c",
+    "repository": "torvalds/linux",
+    "sha256": "46b62c5495f5ade0bdf20ce5f1626423a9b9c9d442bc944a3149544a8b0aa70b",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/ga102.c"
+  },
+  {
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c",
+    "repository": "torvalds/linux",
+    "sha256": "48b321b44d5551edd2e752a599fcda28284de6cb63ed9bc8ef9e3191e90c3ad0",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c"
+  },
+  {
+    "commit": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/tu102.c",
+    "repository": "torvalds/linux",
+    "sha256": "1eb9989e922e627fc6bf56b90f373075683de122d2da1be0371e70eb6dae0fca",
+    "url": "https://raw.githubusercontent.com/torvalds/linux/adc218676eef25575469234709c2d87185ca223a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/tu102.c"
+  }
+]

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the version of volatility-nvidia used for your analysis."
+type: software
+title: volatility-nvidia
+version: "1.0.1"
+repository-code: "https://github.com/Christopher-Bowen/volatility-nvidia"
+authors:
+  - family-names: Bowen
+    given-names: Christopher J.
+references:
+  - type: conference-paper
+    title: "Correlating RAM and VRAM for Structured NVIDIA GPU Memory Forensics"
+    authors:
+      - family-names: Bowen
+        given-names: Christopher J.
+      - family-names: Case
+        given-names: Andrew
+      - family-names: Ghawaly
+        given-names: James
+      - family-names: Richard
+        given-names: Golden G.
+        name-suffix: III
+    conference:
+      name: DFRWS EU
+    notes: Forthcoming.

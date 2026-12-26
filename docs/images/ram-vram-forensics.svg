@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-labelledby="title description">
+  <title id="title">RAM and VRAM analysis</title>
+  <desc id="description">A saved system RAM image and corresponding GPU VRAM image are analysed by Volatility 3 and nvforensics using matching kernel symbols and a driver profile. Outputs include GPU memory maps, process associations, coverage information and readable bytes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#424b55" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="320" fill="#fff"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#202830">
+    <g fill="#f7f8f9" stroke="#6b747e" stroke-width="1.2">
+      <rect x="24" y="32" width="258" height="78"/>
+      <rect x="24" y="152" width="258" height="78"/>
+      <rect x="378" y="70" width="268" height="122"/>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="42" y="61">System RAM image</text>
+      <text x="42" y="181">GPU VRAM image</text>
+      <text x="400" y="105">Volatility 3 + nvforensics</text>
+    </g>
+    <g font-size="14" fill="#46515c">
+      <text x="42" y="86">RM objects and process context</text>
+      <text x="42" y="206">Page tables and memory bytes</text>
+      <text x="400" y="136">Driver structure parsing</text>
+      <text x="400" y="160">Address translation and checks</text>
+    </g>
+    <g fill="none" stroke="#424b55" stroke-width="1.4">
+      <path d="M282 71H326V191H282"/>
+      <path d="M326 131H366" marker-end="url(#arrow)"/>
+      <path d="M646 131H709" marker-end="url(#arrow)"/>
+      <path d="M512 244V204" marker-end="url(#arrow)"/>
+    </g>
+    <g font-size="15">
+      <text x="728" y="83">GPU memory maps</text>
+      <text x="728" y="115">Process associations</text>
+      <text x="728" y="147">Coverage, gaps and conflicts</text>
+      <text x="728" y="179">Readable byte extraction</text>
+    </g>
+    <text x="512" y="267" text-anchor="middle" font-size="14" fill="#46515c">Matching kernel symbols + NVIDIA driver profile</text>
+    <text x="24" y="307" font-size="12" fill="#5e6872">Offline analysis of saved images. Missing data and capture timing can limit coverage and attribution.</text>
+  </g>
+</svg>

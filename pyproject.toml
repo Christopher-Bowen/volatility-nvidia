@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volatility-nvidia"
+version = "1.0.1"
+description = "NVIDIA GPU memory forensics for Volatility 3: reconstructs GPU memory mappings, allocations and supported process associations."
+readme = "README.md"
+license = "LicenseRef-Volatility-Software-License-1.0 AND MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Christopher J. Bowen" }]
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6",
+    "volatility3>=2.26",
+]
+
+[project.urls]
+Source = "https://github.com/Christopher-Bowen/volatility-nvidia"
+Issues = "https://github.com/Christopher-Bowen/volatility-nvidia/issues"
+
+[project.scripts]
+nvf-paths = "nvforensics.resources:main"
+nvf-contract = "nvforensics.contract:main"
+nvf-isfdiff = "nvforensics.isfdiff:main"
+nvf-vaspaces-diff = "nvforensics.cli.vaspaces_diff:main"
+nvf-iommu-check = "nvforensics.cli.iommu_check:main"
+nvf-map-check = "nvforensics.cli.map_check:main"
+nvf-fbmap-ranges = "nvforensics.cli.fbmap_ranges:main"
+nvf-fbmap-summary = "nvforensics.cli.fbmap_summary:main"
+nvf-targets = "nvforensics.cli.targets:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"nvforensics._contract" = ["nvidia_core.yaml"]
+"nvforensics._compat" = ["compat.md"]
+nvforensics = ["channels/hardware/*.json", "schema/*.json"]
