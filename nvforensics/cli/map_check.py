@@ -28,6 +28,7 @@ from pathlib import Path
 from .. import gpumap
 from ..mapcheck import evaluate
 from ..schema import _json_equal, diff, normalise, validate
+from .common import check_output_paths
 
 
 def _short(v) -> str:
@@ -37,25 +38,32 @@ def _short(v) -> str:
 
 def load_record(path: str) -> dict:
     """A record file: YAML (the source) or its JSON twin (same content; for environments without PyYAML)."""
+    return _load_record_with_path(path)[0]
+
+
+def _load_record_with_path(path: str) -> tuple[dict, Path]:
+    """Return the loaded record and the actual input selected for it."""
     p = Path(path)
     if p.suffix == ".json":
-        return json.loads(p.read_text())
+        return json.loads(p.read_text()), p
     try:
         import yaml
     except ImportError:
         twin = p.with_suffix(".json")
         if twin.exists():
             print(f"(PyYAML not installed: reading {twin.name})")
-            return json.loads(twin.read_text())
+            return json.loads(twin.read_text()), twin
         raise SystemExit(f"PyYAML not installed and no {twin.name} next to {p.name}")
-    return yaml.safe_load(p.read_text())
+    return yaml.safe_load(p.read_text()), p
 
 
 def cmd_record(args) -> int:
-    rec = load_record(args.record)
+    maps = [spec.split("=", 1) for spec in args.maps]
+    check_output_paths([args.report], [args.record, *(path for _state, path in maps)])
+    rec, record_path = _load_record_with_path(args.record)
+    check_output_paths([args.report], [record_path])
     docs = {}
-    for spec in args.maps:
-        st, path = spec.split("=", 1)
+    for st, path in maps:
         docs[st] = gpumap.read(path)
         errs = validate(docs[st])
         if errs:
@@ -139,6 +147,11 @@ def main(argv=None) -> int:
     v = sub.add_parser("validate")
     v.add_argument("maps", nargs="+")
     args = ap.parse_args(argv)
+    if args.cmd == "record":
+        try:
+            return cmd_record(args)
+        except (OSError, ValueError, RuntimeError) as exc:
+            ap.error(str(exc))
     return {"record": cmd_record, "compare": cmd_compare, "validate": cmd_validate}[args.cmd](args)
 
 

@@ -17,6 +17,8 @@
 
 ### Corrections
 
+- Keep process associations partial when required instance evidence is unreadable.
+- Refuse report output paths that alias input files in map and framebuffer reporting commands.
 - Preserve observed framebuffer ranges when allocation references share one owner.
 - Bound pending GPU-format traversal work before allocating child entries.
 - Preserve VT-d table aliases while detecting ancestor cycles and limiting total work.

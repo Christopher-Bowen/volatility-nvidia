@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 from ..fbmap.ranges import check, load_map, read_ranges, verdict
+from .common import check_output_paths
 
 __all__ = ["check", "load_map", "read_ranges", "main"]
 
@@ -42,9 +43,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     radix = 16 if args.hex else 0
     try:
+        check_output_paths([args.report], [args.fbmap, args.ranges])
         ranges, bad, fmts = read_ranges(args.ranges, args.start_col, args.size_col, radix)
         rep = check(load_map(args.fbmap), ranges)
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
         ap.error(str(exc))
     rep.update(unparsed_lines=bad, start_formats=fmts, radix=radix)
     expect = args.expect_ranges is not None or args.expect_class or args.one_owner or args.acquired

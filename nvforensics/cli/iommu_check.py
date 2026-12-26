@@ -18,6 +18,7 @@ from pathlib import Path
 from ..iommu.crosscheck import RUNS_RE, manifest_from_rm, report
 from ..profile import Profile
 from ..rm.tables import RmTables, TagUnsupported, available_tags
+from .common import check_output_paths
 
 
 def rm_manifest(walk: dict, profile_path=None) -> list[dict]:
@@ -52,19 +53,6 @@ def compare_reports(ours: str, recorded: str) -> tuple[bool, list[str]]:
     diff = list(difflib.unified_diff(recorded.splitlines(keepends=True), ours.splitlines(keepends=True),
                                    "recorded", "current"))
     return ours == recorded, diff
-
-
-def check_output_paths(outputs, inputs) -> None:
-    """Refuse input/output and output/output aliases before writing evidence."""
-    protected = [Path(p) for p in inputs if p is not None]
-    for value in outputs:
-        if value is None:
-            continue
-        path = Path(value)
-        for other in protected:
-            if path.resolve() == other.resolve() or (path.exists() and other.exists() and path.samefile(other)):
-                raise ValueError(f"output {path} aliases another input or output: {other}")
-        protected.append(path)
 
 
 def main(argv=None) -> int:

@@ -152,6 +152,7 @@ def inventory(walker, clients, *, tag: str, chip: str, fb=None, max_channels: in
             base, _name, stride, count, template = r.array("KernelChannel", address, "pFifoHalData")
             if count > 32:
                 rec["array_status"] = "invalid_slot_count"
+                result["cut"] = True
                 continue
             for slot in range(count):
                 raw = r.scalar_at(base + slot * stride, template, f"KernelChannel.pFifoHalData[{slot}]")
@@ -167,22 +168,28 @@ def inventory(walker, clients, *, tag: str, chip: str, fb=None, max_channels: in
                 md = r.get("FIFO_INSTANCE_BLOCK", ptr, "pInstanceBlockDesc")
                 ramfc = r.get("FIFO_INSTANCE_BLOCK", ptr, "pRamfcDesc") if read_ramfc else None
                 item["instance"] = descriptor(walker, md)
-                if item["instance"]["status"] in ("parent_unverified", "parent_gpu_mismatch", "gpu_unverified"):
-                    result["cut"] = True
                 item["ramfc"] = descriptor(walker, ramfc) if read_ramfc else {"status": "not_requested"}
                 info = item["instance"]
                 item["pdb"] = {"status": "not_read"}
                 item["subcontext_pdb"] = {"status": "not_read"}
                 item["ramfc_state"] = {"status": "not_read"}
+                # Explicit absence or another verified GPU excludes this instance.
+                # Unreadable required evidence can instead hide a conflicting PID.
+                if info["status"] in ("null", "other_gpu"):
+                    continue
                 if fb is None or info["status"] != "read" or info.get("domain") != "VID":
+                    result["cut"] = True
                     continue
                 runs = info.get("runs", [])
                 if len(runs) != 1 or runs[0][1] - runs[0][0] != info["size"]:
                     item["pdb"] = {"status": "instance_not_contiguous"}
+                    result["cut"] = True
                     continue
                 data = fb.read(runs[0][0], info["size"])
                 item["pdb"] = ({"status": "unreadable"} if data is None else
                                instance.decode(data, version=fmt.version, tag=tag, chip=chip))
+                if item["pdb"]["status"] not in ("read", "ats_translation_unsupported"):
+                    result["cut"] = True
                 # Host/CE use the base PDB; subcontext-aware engines have their
                 # own selected entry, including index zero (not the base entry).
                 item["pdb"]["channel_va_link"] = "base_pdb"
@@ -194,5 +201,10 @@ def inventory(walker, clients, *, tag: str, chip: str, fb=None, max_channels: in
                         item["pdb"]["ats"] = bool(hw.extract(data, "NV_RAMIN_ENABLE_ATS"))
                     except ValueError:
                         item["pdb"]["ats"] = None
+                        result["cut"] = True
                     item["subcontext_pdb"] = hw.subcontext(data, rec["fields"]["subctxId"])
+                    # An explicitly unbound or ATS-selected entry is accounted for;
+                    # a missing/unsupported selected entry leaves its route unknown.
+                    if item["subcontext_pdb"]["status"] not in ("read", "unbound", "ats_translation_unsupported"):
+                        result["cut"] = True
     return result

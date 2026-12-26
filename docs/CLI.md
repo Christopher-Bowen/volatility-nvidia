@@ -107,7 +107,7 @@ an expected `true`. Hexadecimal strings remain case-insensitive and equivalent n
 | `<record>` | the record YAML: the numbers a record claims, as checks over maps |
 | `<maps>` | `STATE=map.json[.gz]`, one per state |
 | `-v/--verbose` | print passing checks too |
-| `--report` | write every check result as JSON here |
+| `--report` | write every check result as JSON here; must not alias a record or map input |
 
 ### compare
 
@@ -137,7 +137,7 @@ or a header alone can succeed with zero ranges. For automated checks, pass
 | `--start-col` | the start's column (default 2) |
 | `--size-col` | the size's column (default 3) |
 | `--hex` | numbers are hex without a `0x` prefix |
-| `--report` | write the result as JSON here |
+| `--report` | write the result as JSON here; must not alias either input |
 | `--expect-ranges` | the number of ranges expected |
 | `--expect-class` | every byte in this fbmap class (e.g. `owned`) |
 | `--one-owner` | every range held entirely by one owner |
@@ -154,7 +154,7 @@ The totals, checks and PMA facts of one or more fbmap JSON files (`linux.nvidia.
 | argument | what |
 |---|---|
 | `<maps>` | `NAME=path` or `path` |
-| `--json` | write the summary as JSON here |
+| `--json` | write the summary as JSON here; must not alias any map input |
 
 Exit 0 requires complete framebuffer coverage, explicit `pma.allocation_state_complete: true`, and zero
 must-be-zero checks. Known violations or incomplete framebuffer coverage produce `CHECK FAILED`, including

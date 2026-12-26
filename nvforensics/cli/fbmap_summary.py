@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from .. import anomalies
+from .common import check_output_paths
 from .fbmap_ranges import load_map
 
 MUST_BE_ZERO = ("owner_overlap_bytes", "owned_but_pma_free_bytes", "structure_in_pma_free_bytes")
@@ -40,6 +41,10 @@ def main(argv=None) -> int:
     ap.add_argument("maps", nargs="+", help="NAME=path or path")
     ap.add_argument("--json")
     args = ap.parse_args(argv)
+    try:
+        check_output_paths([args.json], [spec.rpartition("=")[2] for spec in args.maps])
+    except (OSError, ValueError, RuntimeError) as exc:
+        ap.error(str(exc))
     out, ok = {}, True
     for spec in args.maps:
         name, _, path = spec.rpartition("=")
