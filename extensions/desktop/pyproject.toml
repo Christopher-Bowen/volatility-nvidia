@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volatility-nvidia-desktop"
+version = "0.3.1"
+description = "Surface inventory and decoding from NVIDIA captures"
+readme = "README.md"
+license = "LicenseRef-Volatility-Software-License-1.0 AND MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["volatility-nvidia>=1.0.2,<2"]
+
+[project.scripts]
+nvf-desktop-decode = "nvforensics_desktop.decode_cli:main"
+nvf-desktop-inventory = "nvforensics_desktop.cli:main"
+nvf-desktop-paths = "nvforensics_desktop.paths:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nvforensics_desktop*"]
+
+[tool.setuptools.package-data]
+nvforensics_desktop = ["profiles/*.json"]

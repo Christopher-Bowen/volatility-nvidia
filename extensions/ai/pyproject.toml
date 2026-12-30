@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volatility-nvidia-ai"
+version = "0.5.2"
+description = "GPU allocation, model/tensor recognition and layer-zero KV recovery for NVIDIA forensics"
+readme = "README.md"
+license = "LicenseRef-Volatility-Software-License-1.0 AND MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["volatility-nvidia>=1.0.2,<2"]
+
+[project.scripts]
+nvf-ai-kv = "nvforensics_ai.kv_cli:main"
+nvf-ai-inventory = "nvforensics_ai.cli:main"
+nvf-ai-ggml = "nvforensics_ai.ggml_cli:main"
+nvf-ai-match = "nvforensics_ai.match_cli:main"
+nvf-ai-paths = "nvforensics_ai.paths:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nvforensics_ai*"]
+
+[tool.setuptools.package-data]
+nvforensics_ai = ["profiles/*.json", "profiles/kv/*.json"]

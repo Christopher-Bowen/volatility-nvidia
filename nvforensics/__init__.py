@@ -40,4 +40,4 @@ Package map:
 RAM is read only through Volatility (the linux.nvidia plugins hand the library their layers and objects).
 """
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"

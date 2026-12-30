@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 (unreleased)
+
+- Add separately installed AI, desktop surface and browser analysis packages.
+- Ship the shared allocation/capture helpers required by those packages.
+- Include extension license notices and sources in the source archive; each optional wheel
+  carries its own license files and build-specific application profiles.
+- Allow desktop and browser surface decoding with an explicitly supplied, hash-checked NVIDIA
+  driver profile. NVIDIA driver profiles remain separate inputs.
+- Keep the GpuMemoryMap schema at 1.0.0. The v1.0.1 release and downloads are unchanged.
+
 ## 1.0.1
 
 - The `nvforensics` library and 13 Volatility 3 plugins under `linux.nvidia.*`: info, facts, resources,

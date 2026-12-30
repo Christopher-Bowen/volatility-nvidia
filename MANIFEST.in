@@ -10,3 +10,6 @@ recursive-include tools/gmmu_fmt *.py *.md
 include tools/isf_build/repair_isf.py tools/rm_tables/gen_rm_tables.py
 include tools/channels/REBUILD.md tools/channels/prepare_references.py tools/channels/hardware_references.json
 include tools/channels/gen_hardware.py
+
+# Optional packages are separate wheels, with sources and terms in this archive.
+recursive-include extensions *.py *.json *.toml *.md MANIFEST.in LICENSE NOTICE

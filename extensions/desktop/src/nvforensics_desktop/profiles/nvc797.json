@@ -1,0 +1,469 @@
+{
+  "schema": "nvforensics-desktop/texture-layout/1",
+  "id": "nvc797",
+  "chips": [
+    "GA106",
+    "TU106"
+  ],
+  "versions": [
+    1
+  ],
+  "source_header": "clc797tex.h",
+  "source_sha256": "bbfa8f6fe2e1b31eb05122ed492f69849e6f926c949e68a56f7dd77c0646fa63",
+  "source_url": "https://github.com/NVIDIA/open-gpu-doc/blob/master/classes/3d/clc797tex.h",
+  "fields": {
+    "1_BL": {
+      "COMPONENTS": [
+        6,
+        0
+      ],
+      "R_DATA_TYPE": [
+        9,
+        7
+      ],
+      "G_DATA_TYPE": [
+        12,
+        10
+      ],
+      "B_DATA_TYPE": [
+        15,
+        13
+      ],
+      "A_DATA_TYPE": [
+        18,
+        16
+      ],
+      "X_SOURCE": [
+        21,
+        19
+      ],
+      "Y_SOURCE": [
+        24,
+        22
+      ],
+      "Z_SOURCE": [
+        27,
+        25
+      ],
+      "W_SOURCE": [
+        30,
+        28
+      ],
+      "PACK_COMPONENTS": [
+        31,
+        31
+      ],
+      "RESERVED1Y": [
+        36,
+        32
+      ],
+      "GOB_DEPTH_OFFSET": [
+        38,
+        37
+      ],
+      "RESERVED1X": [
+        40,
+        39
+      ],
+      "ADDRESS_BITS31TO9": [
+        63,
+        41
+      ],
+      "ADDRESS_BITS48TO32": [
+        80,
+        64
+      ],
+      "RESERVED_ADDRESS": [
+        84,
+        81
+      ],
+      "HEADER_VERSION": [
+        87,
+        85
+      ],
+      "RESERVED_HEADER_VERSION": [
+        88,
+        88
+      ],
+      "RESOURCE_VIEW_COHERENCY_HASH": [
+        92,
+        89
+      ],
+      "RESERVED2A": [
+        95,
+        93
+      ],
+      "GOBS_PER_BLOCK_WIDTH": [
+        98,
+        96
+      ],
+      "GOBS_PER_BLOCK_HEIGHT": [
+        101,
+        99
+      ],
+      "GOBS_PER_BLOCK_DEPTH": [
+        104,
+        102
+      ],
+      "RESERVED3Y": [
+        105,
+        105
+      ],
+      "TILE_WIDTH_IN_GOBS": [
+        108,
+        106
+      ],
+      "GOB3D": [
+        109,
+        109
+      ],
+      "RESERVED3Z": [
+        111,
+        110
+      ],
+      "LOD_ANISO_QUALITY2": [
+        112,
+        112
+      ],
+      "LOD_ANISO_QUALITY": [
+        113,
+        113
+      ],
+      "LOD_ISO_QUALITY": [
+        114,
+        114
+      ],
+      "ANISO_COARSE_SPREAD_MODIFIER": [
+        116,
+        115
+      ],
+      "ANISO_SPREAD_SCALE": [
+        121,
+        117
+      ],
+      "USE_HEADER_OPT_CONTROL": [
+        122,
+        122
+      ],
+      "DEPTH_TEXTURE": [
+        123,
+        123
+      ],
+      "MAX_MIP_LEVEL": [
+        127,
+        124
+      ],
+      "WIDTH_MINUS_ONE": [
+        144,
+        128
+      ],
+      "DEPTH_MINUS_ONE_BIT14": [
+        145,
+        145
+      ],
+      "HEIGHT_MINUS_ONE_BIT16": [
+        146,
+        146
+      ],
+      "ANISO_SPREAD_MAX_LOG2": [
+        149,
+        147
+      ],
+      "S_R_G_B_CONVERSION": [
+        150,
+        150
+      ],
+      "TEXTURE_TYPE": [
+        154,
+        151
+      ],
+      "SECTOR_PROMOTION": [
+        156,
+        155
+      ],
+      "BORDER_SIZE": [
+        159,
+        157
+      ],
+      "HEIGHT_MINUS_ONE": [
+        175,
+        160
+      ],
+      "DEPTH_MINUS_ONE": [
+        189,
+        176
+      ],
+      "RESERVED5A": [
+        190,
+        190
+      ],
+      "NORMALIZED_COORDS": [
+        191,
+        191
+      ],
+      "RESERVED6Y": [
+        192,
+        192
+      ],
+      "TRILIN_OPT": [
+        197,
+        193
+      ],
+      "MIP_LOD_BIAS": [
+        210,
+        198
+      ],
+      "ANISO_BIAS": [
+        214,
+        211
+      ],
+      "ANISO_FINE_SPREAD_FUNC": [
+        216,
+        215
+      ],
+      "ANISO_COARSE_SPREAD_FUNC": [
+        218,
+        217
+      ],
+      "MAX_ANISOTROPY": [
+        221,
+        219
+      ],
+      "ANISO_FINE_SPREAD_MODIFIER": [
+        223,
+        222
+      ],
+      "RES_VIEW_MIN_MIP_LEVEL": [
+        227,
+        224
+      ],
+      "RES_VIEW_MAX_MIP_LEVEL": [
+        231,
+        228
+      ],
+      "MULTI_SAMPLE_COUNT": [
+        235,
+        232
+      ],
+      "MIN_LOD_CLAMP": [
+        247,
+        236
+      ],
+      "RESERVED7Y": [
+        255,
+        248
+      ]
+    },
+    "1_PITCH": {
+      "COMPONENTS": [
+        6,
+        0
+      ],
+      "R_DATA_TYPE": [
+        9,
+        7
+      ],
+      "G_DATA_TYPE": [
+        12,
+        10
+      ],
+      "B_DATA_TYPE": [
+        15,
+        13
+      ],
+      "A_DATA_TYPE": [
+        18,
+        16
+      ],
+      "X_SOURCE": [
+        21,
+        19
+      ],
+      "Y_SOURCE": [
+        24,
+        22
+      ],
+      "Z_SOURCE": [
+        27,
+        25
+      ],
+      "W_SOURCE": [
+        30,
+        28
+      ],
+      "PACK_COMPONENTS": [
+        31,
+        31
+      ],
+      "RESERVED1A": [
+        36,
+        32
+      ],
+      "ADDRESS_BITS31TO5": [
+        63,
+        37
+      ],
+      "ADDRESS_BITS48TO32": [
+        80,
+        64
+      ],
+      "RESERVED_ADDRESS": [
+        84,
+        81
+      ],
+      "HEADER_VERSION": [
+        87,
+        85
+      ],
+      "RESERVED_HEADER_VERSION": [
+        88,
+        88
+      ],
+      "RESOURCE_VIEW_COHERENCY_HASH": [
+        92,
+        89
+      ],
+      "RESERVED2A": [
+        95,
+        93
+      ],
+      "PITCH_BITS20TO5": [
+        111,
+        96
+      ],
+      "LOD_ANISO_QUALITY2": [
+        112,
+        112
+      ],
+      "LOD_ANISO_QUALITY": [
+        113,
+        113
+      ],
+      "LOD_ISO_QUALITY": [
+        114,
+        114
+      ],
+      "ANISO_COARSE_SPREAD_MODIFIER": [
+        116,
+        115
+      ],
+      "ANISO_SPREAD_SCALE": [
+        121,
+        117
+      ],
+      "USE_HEADER_OPT_CONTROL": [
+        122,
+        122
+      ],
+      "DEPTH_TEXTURE": [
+        123,
+        123
+      ],
+      "MAX_MIP_LEVEL": [
+        127,
+        124
+      ],
+      "WIDTH_MINUS_ONE": [
+        144,
+        128
+      ],
+      "PITCH_BIT21": [
+        145,
+        145
+      ],
+      "HEIGHT_MINUS_ONE_BIT16": [
+        146,
+        146
+      ],
+      "ANISO_SPREAD_MAX_LOG2": [
+        149,
+        147
+      ],
+      "S_R_G_B_CONVERSION": [
+        150,
+        150
+      ],
+      "TEXTURE_TYPE": [
+        154,
+        151
+      ],
+      "SECTOR_PROMOTION": [
+        156,
+        155
+      ],
+      "BORDER_SIZE": [
+        159,
+        157
+      ],
+      "HEIGHT_MINUS_ONE": [
+        175,
+        160
+      ],
+      "DEPTH_MINUS_ONE": [
+        189,
+        176
+      ],
+      "RESERVED5A": [
+        190,
+        190
+      ],
+      "NORMALIZED_COORDS": [
+        191,
+        191
+      ],
+      "RESERVED6Y": [
+        192,
+        192
+      ],
+      "TRILIN_OPT": [
+        197,
+        193
+      ],
+      "MIP_LOD_BIAS": [
+        210,
+        198
+      ],
+      "ANISO_BIAS": [
+        214,
+        211
+      ],
+      "ANISO_FINE_SPREAD_FUNC": [
+        216,
+        215
+      ],
+      "ANISO_COARSE_SPREAD_FUNC": [
+        218,
+        217
+      ],
+      "MAX_ANISOTROPY": [
+        221,
+        219
+      ],
+      "ANISO_FINE_SPREAD_MODIFIER": [
+        223,
+        222
+      ],
+      "RES_VIEW_MIN_MIP_LEVEL": [
+        227,
+        224
+      ],
+      "RES_VIEW_MAX_MIP_LEVEL": [
+        231,
+        228
+      ],
+      "MULTI_SAMPLE_COUNT": [
+        235,
+        232
+      ],
+      "MIN_LOD_CLAMP": [
+        247,
+        236
+      ],
+      "RESERVED7Y": [
+        255,
+        248
+      ]
+    }
+  },
+  "notice": "/*\n * SPDX-FileCopyrightText: Copyright (c) 2001-2010 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\n * SPDX-License-Identifier: MIT\n *\n * Permission is hereby granted, free of charge, to any person obtaining a\n * copy of this software and associated documentation files (the \"Software\"),\n * to deal in the Software without restriction, including without limitation\n * the rights to use, copy, modify, merge, publish, distribute, sublicense,\n * and/or sell copies of the Software, and to permit persons to whom the\n * Software is furnished to do so, subject to the following conditions:\n *\n * The above copyright notice and this permission notice shall be included in\n * all copies or substantial portions of the Software.\n *\n * THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL\n * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\n * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\n * DEALINGS IN THE SOFTWARE.\n */"
+}

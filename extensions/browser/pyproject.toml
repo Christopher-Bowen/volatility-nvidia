@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volatility-nvidia-browser"
+version = "0.1.0"
+description = "Browser GPU allocation inventory and evidence-preserving recovery"
+readme = "README.md"
+license = "LicenseRef-Volatility-Software-License-1.0 AND MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["volatility-nvidia>=1.0.2,<2", "volatility-nvidia-desktop>=0.3.1,<0.4"]
+
+[project.scripts]
+nvf-browser-inventory = "nvforensics_browser.cli:inventory_main"
+nvf-browser-extract = "nvforensics_browser.cli:extract_main"
+nvf-browser-objects = "nvforensics_browser.cli:objects_main"
+nvf-browser-paths = "nvforensics_browser.paths:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["nvforensics_browser*"]
+
+[tool.setuptools.package-data]
+nvforensics_browser = ["profiles/*.json"]

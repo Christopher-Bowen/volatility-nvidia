@@ -4,7 +4,7 @@ Offline NVIDIA GPU memory analysis for Volatility 3 on Linux x86-64.
 
 Source repository: [Christopher-Bowen/volatility-nvidia](https://github.com/Christopher-Bowen/volatility-nvidia).
 
-The 13 plugins use the NVIDIA driver's Resource Manager (RM) structures in a saved RAM image to identify
+The 13 core plugins use the NVIDIA driver's Resource Manager (RM) structures in a saved RAM image to identify
 GPU clients and resources. With a corresponding video memory (VRAM) image, they also reconstruct GPU
 address spaces and map readable allocations to the processes recorded by the driver.
 
@@ -22,7 +22,7 @@ GPU Memory Forensics**, by Christopher J. Bowen, Andrew Case, James Ghawaly, and
   [plugins](docs/plugins/README.md), including `Info` and `Clients`, can work from RAM alone.
 - The map covers reachable, readable allocations. Missing pages, conflicting records and differences
   in capture timing can limit attribution. A process label alone cannot establish who used an allocation
-  or when. The tools report memory layout and coverage without interpreting application data.
+  or when. The core reports memory layout and coverage. Optional application packages add the bounded interpretations described below.
 - Coverage varies by GPU and driver version. Read the [support limits](docs/LIMITS.md#hardware-coverage)
   before relying on the results.
 
@@ -33,7 +33,7 @@ GPU Memory Forensics**, by Christopher J. Bowen, Andrew Case, James Ghawaly, and
 - `numpy` and `pyyaml` (installed as dependencies)
 - For analysis, a Linux x86-64 RAM image and the Volatility symbol file (ISF) for that exact kernel build.
   To build a GPU memory map, also supply VRAM files from the same capture.
-- A matching NVIDIA driver profile for GPU analysis. **No prebuilt profiles are included.**
+- A matching NVIDIA driver profile for GPU analysis. **No prebuilt NVIDIA driver profiles are included.**
   The [profile builder](tools/profile/README.md) generates the driver symbols, tables and layout
   checks from NVIDIA's open source. Linux kernel symbols are a separate input.
 
@@ -143,6 +143,27 @@ python "$(nvf-paths check_layers)" --nvidia-profile "$PROFILE" --map "$OUT/nvidi
 For a host with more than one NVIDIA GPU, use a GPU selector and
 [PCI-labelled VRAM inputs](docs/GPU_ROUTING.md).
 
+## Optional application packages
+
+The current source adds three separately installed packages. From the source root, install the core
+and extensions together; the application packages require core 1.0.2 or later. The published v1.0.1
+archives remain the earlier core-only release.
+
+```sh
+python -m pip install . ./extensions/ai ./extensions/desktop ./extensions/browser
+vol --offline -p "$(nvf-ai-paths);$(nvf-desktop-paths);$(nvf-browser-paths)" -h
+```
+
+- [AI](extensions/ai/README.md): allocation inventory, exact GGUF matching, build-pinned GGML
+  tensor recognition and restricted layer-zero KV token-candidate recovery.
+- [Desktop](extensions/desktop/README.md): texture-descriptor inventory and decoding of supported
+  uncompressed surfaces. No window, application or on-screen visibility attribution is provided.
+- [Browser](extensions/browser/README.md): captured Chromium process identity, allocation ownership
+  evidence and byte extraction. Typed SharedImage recovery and tab/URL attribution are unsupported.
+
+Each package documents its supported layouts, required evidence and refusal conditions. These
+features do not expand the core's GPU/driver support or establish an atomic capture.
+
 ## Documentation
 
 | page | what |
@@ -172,6 +193,7 @@ tools/rm_tables/        generator for the RM constant tables (used by the profil
 tools/gmmu_fmt/         generator for the GMMU page-table formats (used by the profile builder)
 tools/isf_build/        repair_isf.py, a fix-up for dwarf2json output (used by the profile builder)
 tools/check_layers.py   re-checks a map against the images through the translation layers
+extensions/             separately installed AI, desktop surface and browser packages
 examples/               a standard-library map reader and synthetic schema examples
 docs/                   the pages listed above
 ```

@@ -164,3 +164,12 @@ and wheel are build tools. Their respective upstream terms apply.
 Project and product names identify compatible software and hardware.
 This project is independent of NVIDIA and the Volatility Foundation.
 No third-party endorsement is implied.
+
+Optional application packages
+-----------------------------
+
+The extensions/ai, extensions/desktop and extensions/browser source directories
+each contain LICENSE and NOTICE files. Their separate wheels retain those terms.
+The AI notices cover GGML/llama.cpp and Ollama source-derived layouts and behavior.
+Desktop notices cover the public NVIDIA texture-descriptor field definitions.
+No application binaries or model weights are included.

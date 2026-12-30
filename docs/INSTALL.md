@@ -34,13 +34,33 @@ To build archives before installation, use an isolated build environment and a s
 ```sh
 python -m pip install build
 python -m build --outdir /path/to/build-output
-/path/to/nvf-env/bin/python -m pip install /path/to/build-output/volatility_nvidia-1.0.1-py3-none-any.whl
+/path/to/nvf-env/bin/python -m pip install /path/to/build-output/volatility_nvidia-1.0.2-py3-none-any.whl
 ```
 
 For an offline target, prepare a wheelhouse containing the project and its dependencies. Install with
 `--no-index --find-links /path/to/wheelhouse`. [Generate the driver profile](#prepare-a-driver-profile)
 on a connected build host and transfer the entire generated directory alongside the wheelhouse. Keep
 memory images on the analysis host.
+
+### Optional application packages
+
+From the current source checkout or unpacked 1.0.2 source archive:
+
+```sh
+python -m pip install . ./extensions/ai ./extensions/desktop ./extensions/browser
+vol --offline -p "$(nvf-ai-paths);$(nvf-desktop-paths);$(nvf-browser-paths)" -h
+```
+
+The application packages require core 1.0.2 or later. Install them with the local core in one
+transaction; they are not contained in the published v1.0.1 downloads. Browser also requires the
+desktop package. The core wheel alone does not install any optional package.
+
+To build their separate wheels, run `python -m build extensions/ai --outdir /path/to/build-output`
+and repeat for `extensions/desktop` and `extensions/browser`. Install all four wheels together.
+An offline wheelhouse must also include their declared dependencies.
+
+See the [AI](../extensions/ai/README.md), [desktop](../extensions/desktop/README.md) and
+[browser](../extensions/browser/README.md) instructions for analysis inputs and limits.
 
 ### What is installed
 

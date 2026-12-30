@@ -1,0 +1,14 @@
+Volatility integrations
+======================
+Original project code uses the Volatility Software License 1.0 in LICENSE.
+Volatility 3 is installed separately; its own license and notices apply.
+https://github.com/volatilityfoundation/volatility3/blob/v2.28.2/LICENSE.txt
+
+Executable identity observations
+================================
+The executable registry contains ELF identifiers, segment metadata and code
+hashes used to limit automatic Chromium selection. No browser executable,
+captured process arguments, recovered application content or source capture
+is distributed. Identifiers do not authenticate an entire executable.
+The desktop extension and NumPy are installed separately under their terms.
+Browser and vendor names identify compatible software; no endorsement is implied.

@@ -75,3 +75,8 @@ gmmu_formats.json
 /nvforensics/rm/tables/
 /nvforensics/gmmu/formats/
 /compat/*.json
+
+# Shipped application layout/identity profiles are source assets.
+!/extensions/ai/src/nvforensics_ai/profiles/
+!/extensions/desktop/src/nvforensics_desktop/profiles/
+!/extensions/browser/src/nvforensics_browser/profiles/

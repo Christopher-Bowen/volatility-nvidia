@@ -1,0 +1,42 @@
+{
+  "schema": "nvforensics-browser/executable-identities/1",
+  "identities": [
+    {
+      "id": "captured-chrome-e9584a00-linux-x86_64",
+      "engine": "chromium",
+      "gnu_build_id": "e9584a00bc04d469c5e087f8dc58635b044085c3",
+      "immutable_loads": [
+        {
+          "bytes": 52749768,
+          "file_offset": 0,
+          "flags": 4,
+          "va": 0
+        },
+        {
+          "bytes": 227840544,
+          "file_offset": 52752384,
+          "flags": 5,
+          "va": 52756480
+        }
+      ],
+      "probes": [
+        {
+          "rva": 52776960,
+          "bytes": 4096,
+          "sha256": "02ed9be0c2e1fee7bdce2c2948a6c0d148f00b61e842ae0b5380085958309fb4"
+        },
+        {
+          "rva": 52781056,
+          "bytes": 4096,
+          "sha256": "405748bc45dce95f0b54f95ccc6f7fa5b2a86d61b77d9a1b21d6bfbf1b87b2ad"
+        },
+        {
+          "rva": 52785152,
+          "bytes": 4096,
+          "sha256": "aa6b6f794c70e9b23cb77b89f0de024f0276930e59bea1f013e71cab7ed50f46"
+        }
+      ],
+      "basis": "Captured ELF identity and three code-page fingerprints; not publisher authentication or a runtime object-layout profile."
+    }
+  ]
+}

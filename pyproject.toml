@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "volatility-nvidia"
-version = "1.0.1"
+version = "1.0.2"
 description = "NVIDIA GPU memory forensics for Volatility 3: reconstructs GPU memory mappings, allocations and supported process associations."
 readme = "README.md"
 license = "LicenseRef-Volatility-Software-License-1.0 AND MIT"
